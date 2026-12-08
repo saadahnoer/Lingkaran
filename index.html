@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI Matematika Kelas 9 SMP - Lingkaran | Noer Sa'adah</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans untuk keterbacaan tinggi di PID -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2D6B',
+              light: '#164294',
+              dark: '#061B44'
+            },
+            gold: {
+              DEFAULT: '#FACC15',
+              light: '#FEF08A',
+              dark: '#EAB308'
+            },
+            freshgreen: {
+              DEFAULT: '#16A34A',
+              light: '#DCFCE7',
+              dark: '#15803D'
+            },
+            warmorange: {
+              DEFAULT: '#F97316',
+              light: '#FFEDD5',
+              dark: '#EA580C'
+            },
+            cream: {
+              DEFAULT: '#FFFBEB',
+              dark: '#FEF3C7'
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #061B44;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Kontainer Utama 16:9 PID Frame */
+    #pid-viewport {
+      width: 100vw;
+      height: 56.25vw; /* 16:9 */
+      max-height: 100vh;
+      max-width: 177.78vh; /* 16:9 */
+      background-color: #FFFBEB;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      border: 4px solid #0B2D6B;
+    }
+
+    @media (min-width: 1024px) {
+      #pid-viewport {
+        border-radius: 18px;
+      }
+    }
+
+    /* Scrollbar khusus untuk area konten yang butuh scroll (seperti 20 soal latihan) */
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #FEF3C7;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #0B2D6B;
+      border-radius: 999px;
+      border: 2px solid #FEF3C7;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #164294;
+    }
+
+    /* Efek tombol 3D Tactile ramah sentuh layar besar */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+    }
+
+    /* Animasi SVG Lingkaran */
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.6)); }
+      50% { filter: drop-shadow(0 0 14px rgba(249, 115, 22, 1)); }
+    }
+    .svg-highlight {
+      animation: pulseGlow 1.5s infinite ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    /* Pola Latar Belakang Halus */
+    .bg-math-pattern {
+      background-image: radial-gradient(#0B2D6B15 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FRAME UTAMA 16:9 PAPAN INTERAKTIF DIGITAL (PID) -->
+  <div id="pid-viewport" class="bg-math-pattern">
+
+    <!-- ==================== 1. HALAMAN LOGIN ==================== -->
+    <section id="page-login" class="w-full h-full flex flex-col justify-between p-4 sm:p-6 md:p-8 relative z-20 bg-gradient-to-br from-cream via-cream to-amber-100">
+      <!-- Dekorasi Sudut -->
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-3 bg-navy text-white px-4 py-2 rounded-2xl shadow-md">
+          <i class="fa-solid fa-compass-drafting text-gold text-xl"></i>
+          <span class="font-display font-semibold tracking-wide text-sm md:text-base">MATEMATIKA • KELAS 9 SMP (FASE D)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleSound()" class="sound-toggle-btn bg-white border-2 border-navy text-navy hover:bg-navy hover:text-white px-3.5 py-2 rounded-2xl font-bold shadow transition flex items-center gap-2 text-sm">
+            <i class="fa-solid fa-volume-high"></i> <span class="hidden sm:inline">Suara Aktif</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Konten Tengah Login -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto max-w-6xl mx-auto w-full">
+        
+        <!-- Kolom Kiri: Poster Visual Lingkaran -->
+        <div class="lg:col-span-6 flex flex-col items-center text-center lg:text-left lg:items-start">
+          <div class="inline-block bg-gold text-navy font-display font-bold px-4 py-1.5 rounded-full text-sm md:text-base shadow-sm border-2 border-navy mb-2">
+            MEDIA PEMBELAJARAN INTERAKTIF (PID)
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-navy leading-tight drop-shadow-sm">
+            LINGKARAN
+          </h1>
+          <div class="bg-gold border-2 border-navy px-5 py-2 rounded-2xl shadow-md mt-2 mb-4 transform -rotate-1">
+            <p class="font-display text-lg sm:text-xl md:text-2xl font-bold text-navy">
+              Mengenal Unsur, Keliling, dan Luas
+            </p>
+          </div>
+
+          <!-- Ilustrasi SVG Lingkaran Interaktif Preview -->
+          <div class="relative w-52 h-52 sm:w-64 sm:h-64 my-1 animate-float">
+            <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-lg">
+              <!-- Lingkaran Utama -->
+              <circle cx="120" cy="120" r="95" fill="#FFFFFF" stroke="#0B2D6B" stroke-width="6" />
+              <!-- Juring Kuning -->
+              <path d="M 120 120 L 215 120 A 95 95 0 0 0 187 53 Z" fill="#FACC15" opacity="0.85" />
+              <!-- Tembereng Ungu -->
+              <path d="M 48 182 A 95 95 0 0 0 192 182 Z" fill="#C084FC" opacity="0.65" />
+              <!-- Tali Busur Atas -->
+              <line x1="53" y1="53" x2="187" y2="53" stroke="#EF4444" stroke-width="4" stroke-linecap="round" />
+              <!-- Busur Emas -->
+              <path d="M 53 53 A 95 95 0 0 1 120 25" fill="none" stroke="#F97316" stroke-width="8" stroke-linecap="round" />
+              <!-- Diameter -->
+              <line x1="25" y1="120" x2="215" y2="120" stroke="#EF4444" stroke-width="4" />
+              <!-- Jari-jari -->
+              <line x1="120" y1="120" x2="187" y2="53" stroke="#16A34A" stroke-width="4" />
+              <!-- Apotema -->
+              <line x1="120" y1="120" x2="120" y2="182" stroke="#0B2D6B" stroke-width="3.5" stroke-dasharray="6,4" />
+              <!-- Tali Busur Bawah -->
+              <line x1="48" y1="182" x2="192" y2="182" stroke="#7E22CE" stroke-width="4" />
+              <!-- Titik Pusat -->
+              <circle cx="120" cy="120" r="7" fill="#0B2D6B" />
+              <text x="102" y="110" font-family="Fredoka" font-weight="bold" font-size="20" fill="#0B2D6B">O</text>
+              <text x="148" y="80" font-family="Fredoka" font-weight="bold" font-size="18" fill="#16A34A">r</text>
+            </svg>
+          </div>
+
+          <p class="text-navy/80 font-semibold text-sm md:text-base mt-1">
+            <i class="fa-solid fa-chalkboard-user text-warmorange mr-1"></i>
+            Oleh: <span class="font-bold text-navy">Noer Sa'adah</span> • SMPN 1 Kelumpang Barat
+          </p>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Form Login Siswa -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-navy">
+          <div class="flex items-center gap-3 mb-4 pb-3 border-b-2 border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl shadow">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-2xl font-bold text-navy">Absensi & Login Siswa</h2>
+              <p class="text-slate-500 text-sm">Masukkan identitasmu untuk memulai petualangan belajar!</p>
+            </div>
+          </div>
+
+          <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label for="input-nama" class="block text-navy font-bold text-base mb-1.5">
+                <i class="fa-solid fa-id-card text-freshgreen mr-1.5"></i> Nama Lengkap Siswa
+              </label>
+              <input
+                type="text"
+                id="input-nama"
+                placeholder="Contoh: Ahmad Fauzan"
+                class="w-full px-4 py-3.5 text-lg font-semibold text-navy bg-slate-50 border-2 border-slate-300 rounded-2xl focus:outline-none focus:border-navy focus:bg-white transition"
+                autocomplete="off"
+              />
+            </div>
+
+            <div>
+              <label for="input-absen" class="block text-navy font-bold text-base mb-1.5">
+                <i class="fa-solid fa-list-ol text-warmorange mr-1.5"></i> Nomor Absen (1 - 40)
+              </label>
+              <div class="flex gap-2">
+                <input
+                  type="number"
+                  id="input-absen"
+                  min="1"
+                  max="50"
+                  placeholder="Contoh: 12"
+                  class="w-full px-4 py-3.5 text-lg font-semibold text-navy bg-slate-50 border-2 border-slate-300 rounded-2xl focus:outline-none focus:border-navy focus:bg-white transition"
+                />
+                <!-- Tombol Cepat Angka Populer untuk PID -->
+                <div class="hidden sm:flex gap-1.5">
+                  <button type="button" onclick="setAbsen(1)" class="px-3.5 py-2 bg-amber-100 hover:bg-gold text-navy font-bold rounded-xl border border-navy/20">01</button>
+                  <button type="button" onclick="setAbsen(10)" class="px-3.5 py-2 bg-amber-100 hover:bg-gold text-navy font-bold rounded-xl border border-navy/20">10</button>
+                  <button type="button" onclick="setAbsen(20)" class="px-3.5 py-2 bg-amber-100 hover:bg-gold text-navy font-bold rounded-xl border border-navy/20">20</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="login-error" class="hidden bg-red-100 border-2 border-red-400 text-red-700 px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span id="login-error-text">Mohon isi Nama Lengkap dan Nomor Absen!</span>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button
+                type="submit"
+                class="btn-3d flex-1 bg-freshgreen hover:bg-freshgreen-dark text-white font-display font-bold text-xl py-4 px-6 rounded-2xl shadow-lg border-b-4 border-green-900 flex items-center justify-center gap-3 cursor-pointer"
+              >
+                <span>MULAI BELAJAR</span>
+                <i class="fa-solid fa-rocket"></i>
+              </button>
+
+              <button
+                type="button"
+                onclick="loginAsGuest()"
+                class="btn-3d bg-gold hover:bg-gold-dark text-navy font-display font-bold text-base py-4 px-5 rounded-2xl shadow-md border-b-4 border-amber-600 flex items-center justify-center gap-2 cursor-pointer"
+                title="Masuk cepat untuk demonstrasi guru di layar PID"
+              >
+                <i class="fa-solid fa-chalkboard-teacher"></i>
+                <span>Mode Guru / Tamu</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Login -->
+      <div class="text-center">
+        <span class="inline-block bg-navy text-gold font-semibold px-6 py-1.5 rounded-full text-xs sm:text-sm shadow">
+          Karya: Noer Sa'adah, SMPN 1 Kelumpang Barat • Dioptimalkan untuk Papan Interaktif Digital (16:9)
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HEADER NAVIGASI UTAMA (MUNCUL SETELAH LOGIN) ==================== -->
+    <header id="main-navbar" class="hidden w-full bg-navy text-white px-4 py-2.5 flex items-center justify-between shadow-lg z-10 shrink-0 border-b-4 border-gold">
+      <!-- Kiri: Brand & Judul -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold text-navy flex items-center justify-center font-display font-bold text-xl shadow">
+          <i class="fa-solid fa-circle-notch"></i>
+        </div>
+        <div class="leading-tight">
+          <h1 class="font-display font-bold text-base md:text-lg text-gold tracking-wide">LINGKARAN • KELAS 9</h1>
+          <p class="text-[11px] md:text-xs text-blue-200">Unsur, Keliling & Luas</p>
+        </div>
+      </div>
+
+      <!-- Tengah: Menu Navigasi Ramah Sentuh -->
+      <nav class="flex items-center gap-1.5 md:gap-2 overflow-x-auto py-0.5">
+        <button onclick="switchPage('identitas')" id="nav-identitas" class="nav-btn px-3 md:px-4 py-2 rounded-xl font-bold text-xs md:text-sm flex items-center gap-2 transition cursor-pointer bg-gold text-navy shadow">
+          <i class="fa-solid fa-id-badge"></i>
+          <span>Identitas</span>
+        </button>
+        <button onclick="switchPage('materi')" id="nav-materi" class="nav-btn px-3 md:px-4 py-2 rounded-xl font-bold text-xs md:text-sm flex items-center gap-2 transition cursor-pointer hover:bg-navy-light text-white">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Materi</span>
+        </button>
+        <button onclick="switchPage('game')" id="nav-game" class="nav-btn px-3 md:px-4 py-2 rounded-xl font-bold text-xs md:text-sm flex items-center gap-2 transition cursor-pointer hover:bg-navy-light text-white">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>Game Edukasi</span>
+        </button>
+        <button onclick="switchPage('latihan')" id="nav-latihan" class="nav-btn px-3 md:px-4 py-2 rounded-xl font-bold text-xs md:text-sm flex items-center gap-2 transition cursor-pointer hover:bg-navy-light text-white">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Latihan (20)</span>
+        </button>
+        <button onclick="switchPage('refleksi')" id="nav-refleksi" class="nav-btn px-3 md:px-4 py-2 rounded-xl font-bold text-xs md:text-sm flex items-center gap-2 transition cursor-pointer hover:bg-navy-light text-white">
+          <i class="fa-solid fa-heart-circle-check"></i>
+          <span>Refleksi</span>
+        </button>
+      </nav>
+
+      <!-- Kanan: Profil Siswa & Tombol Suara/Keluar -->
+      <div class="flex items-center gap-2">
+        <div class="hidden xl:flex items-center gap-2 bg-navy-dark px-3 py-1.5 rounded-xl border border-blue-700">
+          <div class="w-7 h-7 rounded-full bg-freshgreen text-white flex items-center justify-center font-bold text-xs" id="header-absen-badge">01</div>
+          <span class="font-semibold text-xs text-white truncate max-w-[130px]" id="header-nama-text">Siswa</span>
+        </div>
+
+        <button onclick="toggleSound()" class="sound-toggle-btn bg-navy-light hover:bg-blue-700 text-gold p-2.5 rounded-xl transition cursor-pointer" title="Suara Efek">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <button onclick="logoutUser()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition cursor-pointer" title="Ganti Siswa / Keluar">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== 3. KONTEN UTAMA (DINAMIS PER HALAMAN) ==================== -->
+    <main id="main-content" class="hidden flex-1 w-full overflow-hidden relative">
+
+      <!-- ==================== HALAMAN A: IDENTITAS & CP/TP ==================== -->
+      <div id="page-identitas" class="app-page w-full h-full p-4 md:p-6 overflow-y-auto custom-scroll">
+        <div class="max-w-6xl mx-auto h-full flex flex-col justify-between gap-4">
+          
+          <!-- Banner Selamat Datang -->
+          <div class="bg-gradient-to-r from-navy to-navy-light text-white rounded-3xl p-5 md:p-6 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 border-b-4 border-gold">
+            <div>
+              <span class="bg-gold text-navy font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Selamat Datang di Kelas Digital</span>
+              <h2 class="font-display text-2xl md:text-3xl font-bold mt-2">
+                Halo, <span id="welcome-student-name" class="text-gold">Siswa</span>! (No. Absen: <span id="welcome-student-absen">-</span>)
+              </h2>
+              <p class="text-blue-100 text-sm md:text-base mt-1">
+                Siap mengeksplorasi keindahan matematika di balik bentuk <strong>Lingkaran</strong>? Mari mulai dari memahami tujuan belajar kita!
+              </p>
+            </div>
+            <button onclick="switchPage('materi')" class="btn-3d shrink-0 bg-freshgreen hover:bg-freshgreen-dark text-white font-display font-bold px-6 py-3.5 rounded-2xl shadow-lg border-b-4 border-green-900 flex items-center gap-2 text-base md:text-lg cursor-pointer">
+              <span>Lanjut ke Materi</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Grid 2 Kolom: Kartu Identitas Guru & CP/TP -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+            
+            <!-- Kolom Kiri (5 cols): Identitas Penyusun -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-md border-2 border-navy/15 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 mb-4 pb-3 border-b-2 border-amber-100">
+                  <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl shadow">
+                    <i class="fa-solid fa-user-tie"></i>
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-warmorange">Identitas Penyusun MPI</span>
+                    <h3 class="font-display text-xl font-bold text-navy">Profil Pengembang</h3>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-sm md:text-base">
+                  <div class="flex justify-between items-center bg-cream p-3 rounded-2xl border border-amber-200">
+                    <span class="text-slate-600 font-semibold"><i class="fa-solid fa-user text-navy mr-2"></i>Nama Guru</span>
+                    <span class="font-bold text-navy text-right">Noer Sa'adah</span>
+                  </div>
+                  <div class="flex justify-between items-center bg-cream p-3 rounded-2xl border border-amber-200">
+                    <span class="text-slate-600 font-semibold"><i class="fa-solid fa-briefcase text-navy mr-2"></i>Jabatan</span>
+                    <span class="font-bold text-navy text-right">Guru Matematika</span>
+                  </div>
+                  <div class="flex justify-between items-center bg-cream p-3 rounded-2xl border border-amber-200">
+                    <span class="text-slate-600 font-semibold"><i class="fa-solid fa-school text-navy mr-2"></i>Instansi</span>
+                    <span class="font-bold text-navy text-right">SMPN 1 Kelumpang Barat</span>
+                  </div>
+                  <div class="flex justify-between items-center bg-cream p-3 rounded-2xl border border-amber-200">
+                    <span class="text-slate-600 font-semibold"><i class="fa-solid fa-book text-navy mr-2"></i>Mata Pelajaran</span>
+                    <span class="font-bold text-navy text-right">Matematika</span>
+                  </div>
+                  <div class="flex justify-between items-center bg-cream p-3 rounded-2xl border border-amber-200">
+                    <span class="text-slate-600 font-semibold"><i class="fa-solid fa-layer-group text-navy mr-2"></i>Kelas / Fase</span>
+                    <span class="font-bold text-navy text-right">IX (9) SMP / Fase D</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 bg-blue-50 border border-blue-200 rounded-2xl p-3 text-xs text-navy flex items-center gap-2.5">
+                <i class="fa-solid fa-display text-lg text-navy"></i>
+                <span>Media ini dirancang interaktif untuk layar sentuh <strong>Papan Interaktif Digital (PID) 16:9</strong>.</span>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan (7 cols): Capaian & Tujuan Pembelajaran -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-md border-2 border-navy/15 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-10 h-10 rounded-xl bg-freshgreen text-white flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-bullseye"></i>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-navy">Capaian & Tujuan Pembelajaran</h3>
+                </div>
+
+                <!-- CP -->
+                <div class="bg-green-50 border-l-4 border-freshgreen p-4 rounded-r-2xl mb-4">
+                  <h4 class="font-bold text-freshgreen-dark text-sm uppercase mb-1">Capaian Pembelajaran (Fase D - Geometri)</h4>
+                  <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                    Peserta didik dapat menjelaskan cara untuk menentukan luas lingkaran dan menyelesaikan masalah yang terkait. Mereka juga dapat memahami hubungan antar unsur pada lingkaran serta menghitung keliling lingkaran dalam konteks kehidupan sehari-hari.
+                  </p>
+                </div>
+
+                <!-- TP -->
+                <h4 class="font-bold text-navy text-sm uppercase mb-2">Tujuan Pembelajaran (TP):</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm">
+                  <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <span class="text-slate-800 font-medium">Menjelaskan pengertian lingkaran dan mengidentifikasi <strong>8 unsur lingkaran</strong> dengan tepat.</span>
+                  </div>
+                  <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <span class="text-slate-800 font-medium">Memahami makna nilai konstanta <strong>Phi ($\pi$)</strong> sebagai perbandingan keliling dan diameter.</span>
+                  </div>
+                  <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <span class="text-slate-800 font-medium">Menghitung <strong>Keliling ($K$)</strong> dan <strong>Luas ($L$)</strong> lingkaran menggunakan rumus yang sesuai.</span>
+                  </div>
+                  <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <span class="text-slate-800 font-medium">Menyelesaikan masalah kontekstual (roda, jam, piring, taman) yang berkaitan dengan lingkaran.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Petunjuk Singkat -->
+              <div class="bg-navy text-white rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm">
+                <span class="font-bold text-gold"><i class="fa-solid fa-hand-pointer mr-1.5"></i>Alur Belajar:</span>
+                <span>1. Pelajari Materi</span>
+                <i class="fa-solid fa-chevron-right text-gold"></i>
+                <span>2. Mainkan Game (1P/2P)</span>
+                <i class="fa-solid fa-chevron-right text-gold"></i>
+                <span>3. Kerjakan 20 Soal</span>
+                <i class="fa-solid fa-chevron-right text-gold"></i>
+                <span>4. Isi Refleksi</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== HALAMAN B: MATERI INTERAKTIF ==================== -->
+      <div id="page-materi" class="app-page hidden w-full h-full flex flex-col p-3 md:p-5 overflow-hidden">
+        <!-- Sub-Tab Navigasi Materi -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+          <div class="flex gap-2 bg-white p-1.5 rounded-2xl shadow border border-navy/15">
+            <button onclick="switchMateriTab('unsur')" id="mtab-unsur" class="materi-tab-btn px-4 py-2 rounded-xl font-display font-bold text-sm md:text-base bg-navy text-gold shadow transition cursor-pointer">
+              1. Pengertian & 8 Unsur
+            </button>
+            <button onclick="switchMateriTab('rumus')" id="mtab-rumus" class="materi-tab-btn px-4 py-2 rounded-xl font-display font-bold text-sm md:text-base text-navy hover:bg-amber-100 transition cursor-pointer">
+              2. Phi ($\pi$), Keliling & Luas
+            </button>
+            <button onclick="switchMateriTab('sekitar')" id="mtab-sekitar" class="materi-tab-btn px-4 py-2 rounded-xl font-display font-bold text-sm md:text-base text-navy hover:bg-amber-100 transition cursor-pointer">
+              3. Dekat Dengan Kita
+            </button>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2 bg-gold/90 text-navy px-4 py-1.5 rounded-xl font-bold text-sm border border-navy">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Sentuh tombol di layar untuk eksplorasi visual!</span>
+          </div>
+        </div>
+
+        <!-- TAB 1: PENGERTIAN & 8 UNSUR LINGKARAN -->
+        <div id="materi-content-unsur" class="materi-panel flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-y-auto custom-scroll pb-2">
+          
+          <!-- Kiri (5 Cols): Diagram Lingkaran SVG Interaktif -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-4 shadow-md border-2 border-navy/15 flex flex-col items-center justify-between">
+            <div class="w-full bg-navy text-white px-4 py-2.5 rounded-2xl text-center">
+              <span class="text-gold font-display font-bold text-sm uppercase">Lingkaran adalah...</span>
+              <p class="text-xs sm:text-sm font-medium mt-0.5">
+                "Himpunan titik yang berjarak sama dari titik pusat."
+              </p>
+            </div>
+
+            <!-- SVG DIAGRAM INTERAKTIF -->
+            <div class="relative w-full max-w-[330px] aspect-square my-auto flex items-center justify-center">
+              <svg id="unsur-svg" viewBox="0 0 320 320" class="w-full h-full">
+                <!-- Lingkaran Dasar -->
+                <circle cx="160" cy="160" r="125" fill="#FFFBEB" stroke="#0B2D6B" stroke-width="5" />
+
+                <!-- 6. Juring (Sektor antara 2 jari-jari dan busur) -->
+                <path id="svg-el-juring" d="M 160 160 L 285 160 A 125 125 0 0 0 248 72 Z" fill="#FACC15" opacity="0.65" class="transition-all duration-300" />
+
+                <!-- 7. Tembereng (Daerah antara tali busur bawah dan busur) -->
+                <path id="svg-el-tembereng" d="M 66 242 A 125 125 0 0 0 254 242 Z" fill="#C084FC" opacity="0.55" class="transition-all duration-300" />
+
+                <!-- 5. Busur (Bagian lengkung keliling atas) -->
+                <path id="svg-el-busur" d="M 72 72 A 125 125 0 0 1 160 35" fill="none" stroke="#F97316" stroke-width="10" stroke-linecap="round" class="transition-all duration-300" />
+
+                <!-- 4. Tali Busur (Penghubung 2 titik pada lingkaran - atas) -->
+                <line id="svg-el-talibusur" x1="72" y1="72" x2="248" y2="72" stroke="#EF4444" stroke-width="5" stroke-linecap="round" class="transition-all duration-300" />
+                <!-- Tali busur bawah untuk tembereng & apotema -->
+                <line x1="66" y1="242" x2="254" y2="242" stroke="#7E22CE" stroke-width="4" stroke-linecap="round" />
+
+                <!-- 3. Diameter (d) -->
+                <line id="svg-el-diameter" x1="35" y1="160" x2="285" y2="160" stroke="#DC2626" stroke-width="5" stroke-linecap="round" class="transition-all duration-300" />
+
+                <!-- 2. Jari-jari (r) -->
+                <line id="svg-el-jarijari" x1="160" y1="160" x2="248" y2="72" stroke="#16A34A" stroke-width="5.5" stroke-linecap="round" class="transition-all duration-300" />
+
+                <!-- 8. Apotema (Garis tegak lurus dari pusat ke tali busur bawah) -->
+                <g id="svg-el-apotema" class="transition-all duration-300">
+                  <line x1="160" y1="160" x2="160" y2="242" stroke="#1D4ED8" stroke-width="4.5" stroke-dasharray="7,5" />
+                  <!-- Tanda siku-siku -->
+                  <polyline points="160,228 174,228 174,242" fill="none" stroke="#1D4ED8" stroke-width="3" />
+                </g>
+
+                <!-- 1. Titik Pusat (O) -->
+                <g id="svg-el-pusat" class="transition-all duration-300">
+                  <circle cx="160" cy="160" r="8" fill="#0B2D6B" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="140" y="148" font-family="Fredoka" font-weight="bold" font-size="22" fill="#0B2D6B">O</text>
+                </g>
+
+                <!-- Label Huruf Kecil -->
+                <text x="205" y="105" font-family="Fredoka" font-weight="bold" font-size="20" fill="#16A34A">r</text>
+                <text x="95" y="152" font-family="Fredoka" font-weight="bold" font-size="18" fill="#DC2626">d</text>
+              </svg>
+            </div>
+
+            <div class="text-xs text-slate-500 font-semibold text-center">
+              <i class="fa-solid fa-hand-pointer text-warmorange mr-1"></i> Klik salah satu tombol unsur di sebelah kanan untuk menyorot bagiannya
+            </div>
+          </div>
+
+          <!-- Kanan (7 Cols): 8 Tombol Unsur + Kotak Penjelasan Detail -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+            <!-- Grid 8 Tombol Unsur -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button onclick="selectUnsur('pusat')" id="btn-unsur-pusat" class="unsur-btn btn-3d bg-rose-100 hover:bg-rose-200 border-2 border-rose-400 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-rose-800">1. Titik Pusat (O)</div>
+                <div class="text-xs text-slate-600">Titik tengah</div>
+              </button>
+
+              <button onclick="selectUnsur('jarijari')" id="btn-unsur-jarijari" class="unsur-btn btn-3d bg-green-100 hover:bg-green-200 border-2 border-green-500 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-green-800">2. Jari-jari (r)</div>
+                <div class="text-xs text-slate-600">Pusat ke tepi</div>
+              </button>
+
+              <button onclick="selectUnsur('diameter')" id="btn-unsur-diameter" class="unsur-btn btn-3d bg-purple-100 hover:bg-purple-200 border-2 border-purple-400 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-purple-800">3. Diameter (d)</div>
+                <div class="text-xs text-slate-600">Garis tengah (2r)</div>
+              </button>
+
+              <button onclick="selectUnsur('talibusur')" id="btn-unsur-talibusur" class="unsur-btn btn-3d bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-sky-800">4. Tali Busur</div>
+                <div class="text-xs text-slate-600">Hubung 2 titik</div>
+              </button>
+
+              <button onclick="selectUnsur('busur')" id="btn-unsur-busur" class="unsur-btn btn-3d bg-orange-100 hover:bg-orange-200 border-2 border-orange-400 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-orange-800">5. Busur</div>
+                <div class="text-xs text-slate-600">Garis lengkung</div>
+              </button>
+
+              <button onclick="selectUnsur('juring')" id="btn-unsur-juring" class="unsur-btn btn-3d bg-yellow-100 hover:bg-yellow-200 border-2 border-yellow-500 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-yellow-800">6. Juring</div>
+                <div class="text-xs text-slate-600">Potongan pizza</div>
+              </button>
+
+              <button onclick="selectUnsur('tembereng')" id="btn-unsur-tembereng" class="unsur-btn btn-3d bg-teal-100 hover:bg-teal-200 border-2 border-teal-400 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-teal-800">7. Tembereng</div>
+                <div class="text-xs text-slate-600">Tali busur & busur</div>
+              </button>
+
+              <button onclick="selectUnsur('apotema')" id="btn-unsur-apotema" class="unsur-btn btn-3d bg-indigo-100 hover:bg-indigo-200 border-2 border-indigo-400 text-navy p-3 rounded-2xl text-left shadow-sm cursor-pointer">
+                <div class="font-display font-bold text-sm md:text-base text-indigo-800">8. Apotema</div>
+                <div class="text-xs text-slate-600">Jarak tegak lurus</div>
+              </button>
+            </div>
+
+            <!-- Kartu Penjelasan Unsur Terpilih -->
+            <div id="unsur-detail-card" class="flex-1 bg-white rounded-3xl p-5 md:p-6 shadow-md border-4 border-navy flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span id="unsur-badge" class="bg-navy text-gold font-bold px-3.5 py-1 rounded-full text-xs uppercase tracking-wider">Semua Unsur Lingkaran</span>
+                  <button onclick="resetUnsurHighlight()" class="text-xs font-bold text-navy hover:underline cursor-pointer">
+                    <i class="fa-solid fa-rotate-left mr-1"></i>Tampilkan Semua
+                  </button>
+                </div>
+                <h3 id="unsur-title" class="font-display text-2xl md:text-3xl font-bold text-navy mb-2">
+                  Mengenal 8 Unsur Utama Lingkaran
+                </h3>
+                <p id="unsur-desc" class="text-slate-700 text-base md:text-lg leading-relaxed">
+                  Sebuah lingkaran memiliki bagian-bagian penting yang saling berkaitan. Tekan salah satu dari <strong>8 tombol unsur</strong> di atas untuk melihat letak, ciri-ciri, dan contohnya pada gambar lingkaran di samping!
+                </p>
+              </div>
+
+              <div id="unsur-tip" class="mt-4 bg-amber-50 border-2 border-gold rounded-2xl p-3.5 flex items-center gap-3">
+                <i class="fa-solid fa-star text-2xl text-warmorange"></i>
+                <p class="text-sm font-semibold text-navy">
+                  <strong>Catatan Penting:</strong> Diameter adalah tali busur terpanjang yang melewati titik pusat lingkaran ($d = 2 \times r$).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: NILAI PHI, KELILING, LUAS & SIMULASI -->
+        <div id="materi-content-rumus" class="materi-panel hidden flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-y-auto custom-scroll pb-2">
+          
+          <!-- Kiri (6 Cols): Kartu Rumus Sesuai Poster -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-3">
+            <!-- Kartu Phi -->
+            <div class="bg-navy text-white rounded-3xl p-4 md:p-5 shadow-md border-b-4 border-gold flex items-center justify-between gap-4">
+              <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gold text-navy flex items-center justify-center font-display font-bold text-4xl md:text-5xl shrink-0 shadow">
+                &pi;
+              </div>
+              <div class="flex-1">
+                <div class="text-lg md:text-xl font-bold">
+                  <span class="text-gold">&pi; (phi)</span> &approx; <span class="text-yellow-300">3,14</span> atau <span class="bg-white text-navy px-2.5 py-0.5 rounded-lg font-display">22/7</span>
+                </div>
+                <p class="text-xs md:text-sm text-blue-100 mt-1">
+                  Gunakan <strong>22/7</strong> jika $r$ atau $d$ kelipatan 7. Gunakan <strong>3,14</strong> jika bukan kelipatan 7.
+                </p>
+                <div class="mt-1.5 inline-block bg-navy-dark px-3 py-1 rounded-lg text-xs font-bold text-gold border border-blue-700">
+                  Nilai $\pi = K \div d$
+                </div>
+              </div>
+            </div>
+
+            <!-- Grid Keliling & Luas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Keliling -->
+              <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-freshgreen">
+                <div class="bg-freshgreen text-white font-display font-bold text-center py-2 text-lg tracking-wide">
+                  KELILING (K)
+                </div>
+                <div class="p-4 text-center">
+                  <div class="font-display font-bold text-2xl md:text-3xl text-navy">
+                    K = 2&pi;r = &pi;d
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">Panjang garis lengkung tepi lingkaran</p>
+                </div>
+              </div>
+
+              <!-- Luas -->
+              <div class="bg-white rounded-3xl overflow-hidden shadow-md border-2 border-warmorange">
+                <div class="bg-warmorange text-white font-display font-bold text-center py-2 text-lg tracking-wide">
+                  LUAS (L)
+                </div>
+                <div class="p-4 text-center">
+                  <div class="font-display font-bold text-2xl md:text-3xl text-navy">
+                    L = &pi;r&sup2;
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">Luas daerah di dalam lingkaran</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kotak INGAT & Contoh Poster -->
+            <div class="bg-gold border-2 border-navy rounded-3xl p-3.5 shadow flex items-center justify-around text-navy font-display font-bold text-base md:text-lg">
+              <span class="flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-xl"></i> INGAT!</span>
+              <span class="bg-white px-3 py-1 rounded-xl border border-navy">d = 2r</span>
+              <span class="bg-white px-3 py-1 rounded-xl border border-navy">r = d &divide; 2</span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 shadow border-2 border-navy/15">
+              <span class="bg-navy text-white text-xs font-bold px-3 py-1 rounded-full">Contoh Sesuai Poster: r = 7 cm</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5 text-sm md:text-base font-bold text-navy">
+                <div class="bg-green-50 p-2.5 rounded-xl border border-green-200">
+                  K = 2 &times; <span class="text-freshgreen">22/7</span> &times; 7 = <span class="text-freshgreen text-lg">44 cm</span>
+                </div>
+                <div class="bg-orange-50 p-2.5 rounded-xl border border-orange-200">
+                  L = <span class="text-warmorange">22/7</span> &times; 7&sup2; = <span class="text-warmorange text-lg">154 cm&sup2;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan (6 Cols): Laboratorium Simulasi Interaktif -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-5 shadow-md border-4 border-navy flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display text-xl font-bold text-navy flex items-center gap-2">
+                  <i class="fa-solid fa-flask text-warmorange"></i> Laboratorium Lingkaran
+                </h3>
+                <span class="bg-amber-100 text-navy font-bold text-xs px-3 py-1 rounded-full">Geser Slider Jari-jari!</span>
+              </div>
+
+              <!-- Kontrol Slider -->
+              <div class="bg-cream p-3.5 rounded-2xl border border-amber-300">
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="font-bold text-navy text-sm md:text-base">Jari-jari ($r$): <span id="sim-r-val" class="text-freshgreen font-display text-xl">7</span> cm</label>
+                  <span class="font-bold text-navy text-sm md:text-base">Diameter ($d$): <span id="sim-d-val" class="text-purple-700 font-display text-xl">14</span> cm</span>
+                </div>
+                <input type="range" id="sim-slider" min="1" max="28" value="7" oninput="updateSimulation(this.value)" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-navy" />
+                
+                <!-- Preset Angka Cepat -->
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  <span class="text-xs font-bold text-slate-500 self-center mr-1">Coba cepat:</span>
+                  <button onclick="setSimRadius(7)" class="px-2.5 py-1 bg-white hover:bg-gold border border-navy/20 rounded-lg text-xs font-bold text-navy cursor-pointer">r = 7</button>
+                  <button onclick="setSimRadius(10)" class="px-2.5 py-1 bg-white hover:bg-gold border border-navy/20 rounded-lg text-xs font-bold text-navy cursor-pointer">r = 10</button>
+                  <button onclick="setSimRadius(14)" class="px-2.5 py-1 bg-white hover:bg-gold border border-navy/20 rounded-lg text-xs font-bold text-navy cursor-pointer">r = 14</button>
+                  <button onclick="setSimRadius(20)" class="px-2.5 py-1 bg-white hover:bg-gold border border-navy/20 rounded-lg text-xs font-bold text-navy cursor-pointer">r = 20</button>
+                  <button onclick="setSimRadius(21)" class="px-2.5 py-1 bg-white hover:bg-gold border border-navy/20 rounded-lg text-xs font-bold text-navy cursor-pointer">r = 21</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visualisasi SVG Dinamis -->
+            <div class="flex items-center justify-center my-2">
+              <svg viewBox="0 0 220 220" class="w-40 h-40 md:w-44 md:h-44">
+                <circle cx="110" cy="110" r="95" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4,4" />
+                <circle id="sim-circle" cx="110" cy="110" r="35" fill="#FEF08A" stroke="#0B2D6B" stroke-width="4" class="transition-all duration-150" />
+                <line id="sim-radius-line" x1="110" y1="110" x2="145" y2="110" stroke="#16A34A" stroke-width="4" stroke-linecap="round" />
+                <circle cx="110" cy="110" r="4" fill="#0B2D6B" />
+                <text id="sim-svg-label" x="115" y="102" font-family="Fredoka" font-weight="bold" font-size="13" fill="#0B2D6B">r = 7 cm</text>
+              </svg>
+            </div>
+
+            <!-- Hasil Perhitungan Real-time -->
+            <div class="grid grid-cols-2 gap-3 bg-navy text-white p-3.5 rounded-2xl">
+              <div class="bg-navy-dark p-3 rounded-xl border border-blue-800">
+                <div class="text-xs text-green-300 font-bold uppercase">Keliling ($K$)</div>
+                <div id="sim-k-result" class="font-display font-bold text-xl md:text-2xl text-white mt-0.5">44 cm</div>
+                <div id="sim-pi-used" class="text-[11px] text-blue-200 mt-0.5">Menggunakan &pi; = 22/7</div>
+              </div>
+              <div class="bg-navy-dark p-3 rounded-xl border border-blue-800">
+                <div class="text-xs text-orange-300 font-bold uppercase">Luas ($L$)</div>
+                <div id="sim-l-result" class="font-display font-bold text-xl md:text-2xl text-gold mt-0.5">154 cm&sup2;</div>
+                <div class="text-[11px] text-blue-200 mt-0.5">L = &pi; &times; r &times; r</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LINGKARAN DEKAT DENGAN KITA -->
+        <div id="materi-content-sekitar" class="materi-panel hidden flex-1 flex flex-col justify-between gap-4 overflow-y-auto custom-scroll pb-2">
+          <div class="bg-gold border-2 border-navy rounded-2xl py-2.5 px-5 text-center shadow-sm">
+            <h3 class="font-display text-xl md:text-2xl font-bold text-navy">
+              Dekat Dengan Kita: Roda • Jam • Piring • Taman
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-1">
+            <!-- Kartu 1: Roda -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-navy/15 flex flex-col justify-between hover:border-navy transition">
+              <div class="flex flex-col items-center">
+                <svg viewBox="0 0 120 120" class="w-28 h-28 mb-2">
+                  <circle cx="60" cy="60" r="50" fill="#334155" stroke="#0F172A" stroke-width="6" />
+                  <circle cx="60" cy="60" r="34" fill="#E2E8F0" stroke="#64748B" stroke-width="3" />
+                  <line x1="60" y1="26" x2="60" y2="94" stroke="#475569" stroke-width="4" />
+                  <line x1="26" y1="60" x2="94" y2="60" stroke="#475569" stroke-width="4" />
+                  <line x1="36" y1="36" x2="84" y2="84" stroke="#475569" stroke-width="4" />
+                  <line x1="84" y1="36" x2="36" y2="84" stroke="#475569" stroke-width="4" />
+                  <circle cx="60" cy="60" r="10" fill="#0B2D6B" />
+                </svg>
+                <h4 class="font-display text-xl font-bold text-navy">1. Roda Kendaraan</h4>
+                <p class="text-xs text-slate-600 text-center mt-1">
+                  Jarak tempuh kendaraan dalam satu kali putaran penuh roda sama dengan <strong>Keliling Lingkaran ($K = \pi d$)</strong>.
+                </p>
+              </div>
+              <div class="mt-3 bg-blue-50 p-2.5 rounded-xl text-xs font-semibold text-navy border border-blue-200">
+                <strong>Contoh:</strong> Roda diameter $d = 70\text{ cm}$ berputar 1 kali menempuh jarak $220\text{ cm}$ ($2,2\text{ m}$).
+              </div>
+            </div>
+
+            <!-- Kartu 2: Jam Dinding -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-navy/15 flex flex-col justify-between hover:border-navy transition">
+              <div class="flex flex-col items-center">
+                <svg viewBox="0 0 120 120" class="w-28 h-28 mb-2">
+                  <circle cx="60" cy="60" r="50" fill="#FFFFFF" stroke="#0B2D6B" stroke-width="6" />
+                  <circle cx="60" cy="60" r="43" fill="none" stroke="#FACC15" stroke-width="2" />
+                  <text x="54" y="26" font-family="Fredoka" font-weight="bold" font-size="11" fill="#0B2D6B">12</text>
+                  <text x="95" y="64" font-family="Fredoka" font-weight="bold" font-size="11" fill="#0B2D6B">3</text>
+                  <text x="57" y="101" font-family="Fredoka" font-weight="bold" font-size="11" fill="#0B2D6B">6</text>
+                  <text x="19" y="64" font-family="Fredoka" font-weight="bold" font-size="11" fill="#0B2D6B">9</text>
+                  <line x1="60" y1="60" x2="60" y2="32" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round" />
+                  <line x1="60" y1="60" x2="82" y2="60" stroke="#0B2D6B" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="60" cy="60" r="4" fill="#FACC15" />
+                </svg>
+                <h4 class="font-display text-xl font-bold text-navy">2. Jam Dinding</h4>
+                <p class="text-xs text-slate-600 text-center mt-1">
+                  Jarum jam dan jarum menit berfungsi sebagai <strong>Jari-jari ($r$)</strong> yang berputar mengelilingi <strong>Titik Pusat (O)</strong>.
+                </p>
+              </div>
+              <div class="mt-3 bg-amber-50 p-2.5 rounded-xl text-xs font-semibold text-navy border border-amber-200">
+                <strong>Contoh:</strong> Area yang disapu jarum jam dari pukul 12 ke pukul 3 membentuk <strong>Juring</strong> $90^\circ$ ($1/4$ lingkaran).
+              </div>
+            </div>
+
+            <!-- Kartu 3: Piring -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-navy/15 flex flex-col justify-between hover:border-navy transition">
+              <div class="flex flex-col items-center">
+                <svg viewBox="0 0 120 120" class="w-28 h-28 mb-2">
+                  <circle cx="60" cy="60" r="50" fill="#F8FAFC" stroke="#0284C7" stroke-width="4" />
+                  <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6,4" />
+                  <circle cx="60" cy="60" r="18" fill="#E0F2FE" opacity="0.5" />
+                </svg>
+                <h4 class="font-display text-xl font-bold text-navy">3. Piring Makan</h4>
+                <p class="text-xs text-slate-600 text-center mt-1">
+                  Permukaan piring berbentuk lingkaran membantu menampung makanan secara merata dan mudah diukur <strong>Luas Permukaannya ($L = \pi r^2$)</strong>.
+                </p>
+              </div>
+              <div class="mt-3 bg-sky-50 p-2.5 rounded-xl text-xs font-semibold text-navy border border-sky-200">
+                <strong>Contoh:</strong> Piring dengan jari-jari $r = 10\text{ cm}$ memiliki luas permukaan $3,14 \times 10^2 = 314\text{ cm}^2$.
+              </div>
+            </div>
+
+            <!-- Kartu 4: Taman Bundar -->
+            <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-navy/15 flex flex-col justify-between hover:border-navy transition">
+              <div class="flex flex-col items-center">
+                <svg viewBox="0 0 120 120" class="w-28 h-28 mb-2">
+                  <circle cx="60" cy="60" r="50" fill="#86EFAC" stroke="#15803D" stroke-width="4" />
+                  <circle cx="60" cy="60" r="32" fill="#FEF08A" stroke="#16A34A" stroke-width="3" />
+                  <circle cx="60" cy="60" r="15" fill="#16A34A" />
+                  <circle cx="35" cy="40" r="4" fill="#EF4444" />
+                  <circle cx="85" cy="45" r="4" fill="#F97316" />
+                  <circle cx="40" cy="82" r="4" fill="#3B82F6" />
+                </svg>
+                <h4 class="font-display text-xl font-bold text-navy">4. Taman Bundar</h4>
+                <p class="text-xs text-slate-600 text-center mt-1">
+                  Untuk memasang pagar di sekeliling taman digunakan rumus <strong>Keliling</strong>, sedangkan menanam rumput menggunakan rumus <strong>Luas</strong>.
+                </p>
+              </div>
+              <div class="mt-3 bg-green-50 p-2.5 rounded-xl text-xs font-semibold text-navy border border-green-200">
+                <strong>Contoh:</strong> Taman berjari-jari $14\text{ m}$ membutuhkan pagar sepanjang $88\text{ m}$ dan rumput seluas $616\text{ m}^2$.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== HALAMAN C: GAME EDUKASI (1P & 2P PID) ==================== -->
+      <div id="page-game" class="app-page hidden w-full h-full flex flex-col p-3 md:p-5 overflow-hidden">
+        
+        <!-- Bar Pengaturan Mode Pemain (1P vs 2P PID) -->
+        <div class="bg-white rounded-2xl p-2.5 md:px-4 shadow border-2 border-navy/15 flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-navy text-sm md:text-base"><i class="fa-solid fa-users text-warmorange mr-1"></i>Mode Bermain:</span>
+            <button onclick="setGameMode(1)" id="btn-mode-1p" class="px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm bg-navy text-gold shadow cursor-pointer transition">
+              <i class="fa-solid fa-user mr-1"></i> 1 Player (Mandiri)
+            </button>
+            <button onclick="setGameMode(2)" id="btn-mode-2p" class="px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm bg-slate-100 text-navy hover:bg-amber-100 cursor-pointer transition">
+              <i class="fa-solid fa-people-arrows mr-1"></i> 2 Player (Split-Screen PID)
+            </button>
+          </div>
+
+          <!-- Input Nama Pemain 2 jika mode 2P aktif -->
+          <div id="p2-name-box" class="hidden flex items-center gap-2">
+            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg">P1: <span id="game-p1-label">Siswa</span></span>
+            <span class="text-xs font-bold text-slate-400">VS</span>
+            <div class="flex items-center gap-1 bg-orange-50 border border-orange-300 rounded-lg px-2 py-1">
+              <span class="text-xs font-bold text-warmorange">P2:</span>
+              <input type="text" id="input-p2-name" value="Pemain 2" onchange="updateP2Name(this.value)" class="w-24 text-xs font-bold text-navy bg-transparent focus:outline-none" />
+            </div>
+          </div>
+
+          <button id="btn-back-lobby" onclick="showGameLobby()" class="hidden bg-slate-200 hover:bg-slate-300 text-navy font-bold px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+            <i class="fa-solid fa-grid-2 mr-1"></i> Pilih Game Lain
+          </button>
+        </div>
+
+        <!-- LOBBY PILIHAN 4 GAME -->
+        <div id="game-lobby" class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 overflow-y-auto custom-scroll pb-2">
+          
+          <!-- Game 1: Adu Cepat -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border-4 border-navy flex flex-col justify-between hover:-translate-y-1 transition">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-gold text-navy flex items-center justify-center text-3xl shadow mb-3">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <span class="bg-amber-100 text-navy text-xs font-bold px-2.5 py-0.5 rounded-full">1P & 2P Split-Screen</span>
+              <h3 class="font-display text-xl font-bold text-navy mt-2">1. Adu Cepat Hitung</h3>
+              <p class="text-xs md:text-sm text-slate-600 mt-1.5">
+                Siapa paling cepat menjawab soal kilat seputar jari-jari, diameter, keliling, dan luas lingkaran?
+              </p>
+            </div>
+            <button onclick="startGame('aducepat')" class="btn-3d mt-4 w-full bg-navy hover:bg-navy-light text-gold font-display font-bold py-3 rounded-2xl shadow border-b-4 border-navy-dark cursor-pointer">
+              MAIN SEKARANG <i class="fa-solid fa-play ml-1"></i>
+            </button>
+          </div>
+
+          <!-- Game 2: Tebak Gambar Unsur -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border-4 border-freshgreen flex flex-col justify-between hover:-translate-y-1 transition">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-freshgreen text-white flex items-center justify-center text-3xl shadow mb-3">
+                <i class="fa-solid fa-eye"></i>
+              </div>
+              <span class="bg-green-100 text-freshgreen-dark text-xs font-bold px-2.5 py-0.5 rounded-full">Visual SVG Interaktif</span>
+              <h3 class="font-display text-xl font-bold text-navy mt-2">2. Tebak Gambar Unsur</h3>
+              <p class="text-xs md:text-sm text-slate-600 mt-1.5">
+                Perhatikan bagian lingkaran yang menyala pada gambar SVG, lalu pilih nama unsur yang tepat!
+              </p>
+            </div>
+            <button onclick="startGame('tebakgambar')" class="btn-3d mt-4 w-full bg-freshgreen hover:bg-freshgreen-dark text-white font-display font-bold py-3 rounded-2xl shadow border-b-4 border-green-900 cursor-pointer">
+              MAIN SEKARANG <i class="fa-solid fa-play ml-1"></i>
+            </button>
+          </div>
+
+          <!-- Game 3: Susun Puzzle -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border-4 border-warmorange flex flex-col justify-between hover:-translate-y-1 transition">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-warmorange text-white flex items-center justify-center text-3xl shadow mb-3">
+                <i class="fa-solid fa-puzzle-piece"></i>
+              </div>
+              <span class="bg-orange-100 text-warmorange-dark text-xs font-bold px-2.5 py-0.5 rounded-full">Susun Kepingan</span>
+              <h3 class="font-display text-xl font-bold text-navy mt-2">3. Susun Puzzle Lingkaran</h3>
+              <p class="text-xs md:text-sm text-slate-600 mt-1.5">
+                Pasangkan kepingan rumus dan definisi lingkaran ke slot yang tepat hingga membentuk lingkaran utuh!
+              </p>
+            </div>
+            <button onclick="startGame('puzzle')" class="btn-3d mt-4 w-full bg-warmorange hover:bg-warmorange-dark text-white font-display font-bold py-3 rounded-2xl shadow border-b-4 border-orange-900 cursor-pointer">
+              MAIN SEKARANG <i class="fa-solid fa-play ml-1"></i>
+            </button>
+          </div>
+
+          <!-- Game 4: Detektif Benda -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border-4 border-purple-600 flex flex-col justify-between hover:-translate-y-1 transition">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-3xl shadow mb-3">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-0.5 rounded-full">Kontekstual Sekitar</span>
+              <h3 class="font-display text-xl font-bold text-navy mt-2">4. Detektif Benda</h3>
+              <p class="text-xs md:text-sm text-slate-600 mt-1.5">
+                Klasifikasi benda berbentuk lingkaran & pecahkan tantangan hitung roda, jam, piring, dan taman!
+              </p>
+            </div>
+            <button onclick="startGame('detektif')" class="btn-3d mt-4 w-full bg-purple-600 hover:bg-purple-700 text-white font-display font-bold py-3 rounded-2xl shadow border-b-4 border-purple-900 cursor-pointer">
+              MAIN SEKARANG <i class="fa-solid fa-play ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ARENA GAME AKTIF (DINAMIS UNTUK 1P & 2P) -->
+        <div id="game-arena" class="hidden flex-1 bg-white rounded-3xl shadow-lg border-4 border-navy overflow-hidden flex flex-col">
+          <!-- Konten game akan dirender lewat JavaScript -->
+        </div>
+      </div>
+
+      <!-- ==================== HALAMAN D: LATIHAN SOAL (15 PG + 5 ISIAN) ==================== -->
+      <div id="page-latihan" class="app-page hidden w-full h-full flex flex-col p-3 md:p-5 overflow-hidden">
+        
+        <!-- Header Latihan Soal -->
+        <div class="bg-white rounded-2xl p-3 md:px-5 shadow border-2 border-navy/15 flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy text-gold flex items-center justify-center font-display font-bold text-lg">
+              20
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-navy text-base md:text-lg">Evaluasi & Latihan Soal Lingkaran</h2>
+              <p class="text-xs text-slate-500">15 Pilihan Ganda + 5 Isian Singkat • Terjawab: <span id="quiz-answered-count" class="font-bold text-freshgreen">0</span>/20</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="resetQuiz()" class="bg-slate-100 hover:bg-slate-200 text-navy font-bold px-3.5 py-2 rounded-xl text-xs md:text-sm cursor-pointer">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi
+            </button>
+            <button onclick="submitQuiz()" class="btn-3d bg-freshgreen hover:bg-freshgreen-dark text-white font-display font-bold px-5 py-2 rounded-xl text-xs md:text-sm shadow border-b-4 border-green-900 cursor-pointer">
+              <i class="fa-solid fa-check-double mr-1"></i> Kumpulkan & Nilai
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Soal Scrollable -->
+        <div id="quiz-container" class="flex-1 overflow-y-auto custom-scroll pr-1 space-y-5 pb-6">
+          <!-- Kartu Hasil Skor (Muncul setelah submit) -->
+          <div id="quiz-result-banner" class="hidden bg-gradient-to-r from-navy to-navy-light text-white rounded-3xl p-6 shadow-xl border-4 border-gold">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div>
+                <span class="bg-gold text-navy font-bold text-xs px-3 py-1 rounded-full uppercase">Hasil Evaluasi Belajar</span>
+                <h3 class="font-display text-2xl md:text-3xl font-bold mt-2" id="quiz-result-title">Luar Biasa!</h3>
+                <p class="text-blue-100 text-sm mt-1">
+                  Siswa: <strong id="quiz-result-student" class="text-gold">-</strong> | Benar: <strong id="quiz-result-correct" class="text-green-300">0</strong> dari 20 Soal
+                </p>
+                <p class="text-xs text-blue-200 mt-2">Gulir ke bawah untuk melihat kunci jawaban dan pembahasan setiap soal.</p>
+              </div>
+              <div class="bg-white text-navy rounded-3xl px-8 py-4 text-center shadow-lg border-4 border-gold">
+                <div class="text-xs font-bold uppercase text-slate-500">Nilai Akhir</div>
+                <div id="quiz-final-score" class="font-display text-5xl font-bold text-navy">100</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian A: 15 Pilihan Ganda -->
+          <div class="bg-navy text-gold font-display font-bold px-5 py-2.5 rounded-2xl text-base md:text-lg shadow">
+            BAGIAN A: PILIHAN GANDA (15 Soal)
+          </div>
+          <div id="quiz-mc-list" class="space-y-4"></div>
+
+          <!-- Bagian B: 5 Isian Singkat -->
+          <div class="bg-warmorange text-white font-display font-bold px-5 py-2.5 rounded-2xl text-base md:text-lg shadow mt-6">
+            BAGIAN B: ISIAN SINGKAT (5 Soal)
+          </div>
+          <div id="quiz-essay-list" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- ==================== HALAMAN E: REFLEKSI PEMBELAJARAN ==================== -->
+      <div id="page-refleksi" class="app-page hidden w-full h-full p-3 md:p-5 overflow-y-auto custom-scroll">
+        <div class="max-w-5xl mx-auto space-y-4 pb-4">
+          
+          <div class="bg-navy text-white rounded-3xl p-5 shadow-md border-b-4 border-gold flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-gold"><i class="fa-solid fa-heart-circle-check mr-2"></i>Refleksi Pembelajaran</h2>
+              <p class="text-sm text-blue-100">Ungkapkan pemahaman dan pengalaman belajarmu hari ini bersama Ibu Noer Sa'adah.</p>
+            </div>
+            <button onclick="saveReflection()" class="btn-3d bg-gold hover:bg-gold-dark text-navy font-display font-bold px-5 py-3 rounded-2xl shadow border-b-4 border-amber-600 cursor-pointer shrink-0">
+              <i class="fa-solid fa-award mr-1.5"></i> Tampilkan Kartu Rekap
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Kiri: Self-Assessment 5 Indikator -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-5 shadow-md border-2 border-navy/15 space-y-3">
+              <h3 class="font-display text-lg font-bold text-navy border-b pb-2">1. Cek Pemahaman Materi Lingkaran</h3>
+              <div id="reflection-checklist" class="space-y-2.5">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+
+            <!-- Kanan: Pertanyaan Reflektif Terbuka -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-5 shadow-md border-2 border-navy/15 space-y-3">
+              <h3 class="font-display text-lg font-bold text-navy border-b pb-2">2. Jurnal Refleksi Siswa</h3>
+              
+              <div>
+                <label class="block text-xs md:text-sm font-bold text-navy mb-1">
+                  a. Bagian materi lingkaran mana yang paling menarik atau mudah kamu pahami?
+                </label>
+                <textarea id="ref-q1" rows="2" placeholder="Contoh: Saya paling suka menghitung keliling dan luas lingkaran saat menggunakan simulasi..." class="w-full p-3 text-sm bg-cream border-2 border-amber-200 rounded-2xl focus:outline-none focus:border-navy"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs md:text-sm font-bold text-navy mb-1">
+                  b. Bagian mana yang masih terasa sulit dan ingin ditanyakan kepada Ibu Noer Sa'adah?
+                </label>
+                <textarea id="ref-q2" rows="2" placeholder="Contoh: Membedakan juring dan tembereng, atau soal cerita roda berputar..." class="w-full p-3 text-sm bg-cream border-2 border-amber-200 rounded-2xl focus:outline-none focus:border-navy"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs md:text-sm font-bold text-navy mb-1">
+                  c. Sebutkan 2 benda berbentuk lingkaran di sekitar kelas/rumahmu beserta manfaatnya!
+                </label>
+                <textarea id="ref-q3" rows="2" placeholder="Contoh: Jam dinding untuk melihat waktu dan kipas angin..." class="w-full p-3 text-sm bg-cream border-2 border-amber-200 rounded-2xl focus:outline-none focus:border-navy"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal / Kartu Sertifikat Ringkasan Belajar -->
+          <div id="reflection-summary-card" class="hidden bg-gradient-to-br from-cream via-white to-amber-100 rounded-3xl p-6 shadow-xl border-4 border-navy">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b-2 border-navy/20 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-navy text-gold flex items-center justify-center text-3xl shadow">
+                  <i class="fa-solid fa-certificate"></i>
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase text-warmorange">Sertifikat & Rekap Belajar Mandiri</span>
+                  <h3 class="font-display text-2xl font-bold text-navy">SMPN 1 KELUMPANG BARAT</h3>
+                </div>
+              </div>
+              <div class="text-center md:text-right">
+                <div class="text-xs font-bold text-slate-500">Mata Pelajaran: Matematika Kelas 9</div>
+                <div class="font-display font-bold text-navy">Materi: Lingkaran</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+              <div class="bg-white p-4 rounded-2xl border border-navy/15">
+                <div class="text-xs text-slate-500 font-bold">Identitas Siswa</div>
+                <div class="font-display text-xl font-bold text-navy mt-1" id="cert-nama">-</div>
+                <div class="text-sm font-semibold text-freshgreen">Nomor Absen: <span id="cert-absen">-</span></div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-navy/15">
+                <div class="text-xs text-slate-500 font-bold">Skor Latihan Soal (20 Soal)</div>
+                <div class="font-display text-3xl font-bold text-warmorange mt-1" id="cert-skor">Belum Dikerjakan</div>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-navy/15">
+                <div class="text-xs text-slate-500 font-bold">Guru Pengampu</div>
+                <div class="font-display text-lg font-bold text-navy mt-1">Noer Sa'adah</div>
+                <div class="text-xs text-slate-600">Guru Matematika</div>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-navy/15 text-sm space-y-1.5 text-slate-700">
+              <div><strong>Materi Paling Dipahami:</strong> <span id="cert-q1">-</span></div>
+              <div><strong>Catatan/Pertanyaan untuk Guru:</strong> <span id="cert-q2">-</span></div>
+              <div><strong>Contoh Benda Lingkaran:</strong> <span id="cert-q3">-</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- TOAST NOTIFIKASI PENGGANTI ALERT() -->
+    <div id="toast-box" class="hidden fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-navy text-white px-6 py-3 rounded-2xl shadow-2xl border-2 border-gold font-bold text-sm md:text-base flex items-center gap-3 transition-all">
+      <i id="toast-icon" class="fa-solid fa-circle-info text-gold text-lg"></i>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+  </div>
+
+  <!-- ==================== JAVASCRIPT TERINTEGRASI ==================== -->
+  <script>
+    // ==================== 1. STATE GLOBAL & AUDIO SINTETIS ====================
+    const appState = {
+      studentName: '',
+      studentAbsen: '',
+      soundEnabled: true,
+      currentPage: 'identitas',
+      gameMode: 1, // 1 = 1 Player, 2 = 2 Player Split-Screen
+      p2Name: 'Pemain 2',
+      quizScore: null,
+      reflectionRatings: {}
+    };
+
+    // Web Audio API untuk efek suara interaktif tanpa file eksternal
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+    }
+
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'win') {
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.18, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.3);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio sebelum interaksi
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      const btns = document.querySelectorAll('.sound-toggle-btn');
+      btns.forEach(btn => {
+        if (appState.soundEnabled) {
+          btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> <span class="hidden sm:inline">Suara Aktif</span>';
+        } else {
+          btn.innerHTML = '<i class="fa-solid fa-volume-xmark text-red-500"></i> <span class="hidden sm:inline">Suara Mati</span>';
+        }
+      });
+      if (appState.soundEnabled) playTone('click');
+    }
+
+    function showToast(msg, iconClass = 'fa-circle-info text-gold') {
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-message');
+      icon.className = `fa-solid ${iconClass} text-lg`;
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    // ==================== 2. SISTEM LOGIN & NAVIGASI ====================
+    function setAbsen(num) {
+      playTone('click');
+      document.getElementById('input-absen').value = num;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const absen = document.getElementById('input-absen').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !absen || isNaN(absen) || Number(absen) < 1) {
+        playTone('wrong');
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      completeLogin(nama, absen);
+    }
+
+    function loginAsGuest() {
+      completeLogin("Noer Sa'adah (Guru)", "00");
+    }
+
+    function completeLogin(nama, absen) {
+      playTone('correct');
+      appState.studentName = nama;
+      appState.studentAbsen = absen.toString().padStart(2, '0');
+
+      // Update UI dengan nama & absen
+      document.getElementById('header-nama-text').textContent = appState.studentName;
+      document.getElementById('header-absen-badge').textContent = appState.studentAbsen;
+      document.getElementById('welcome-student-name').textContent = appState.studentName;
+      document.getElementById('welcome-student-absen').textContent = appState.studentAbsen;
+      document.getElementById('game-p1-label').textContent = appState.studentName;
+
+      // Transisi dari Login ke Aplikasi Utama
+      document.getElementById('page-login').classList.add('hidden');
+      document.getElementById('main-navbar').classList.remove('hidden');
+      document.getElementById('main-content').classList.remove('hidden');
+
+      switchPage('identitas');
+      showToast(`Selamat datang, ${appState.studentName}!`, 'fa-face-smile text-gold');
+    }
+
+    function logoutUser() {
+      playTone('click');
+      document.getElementById('main-navbar').classList.add('hidden');
+      document.getElementById('main-content').classList.add('hidden');
+      document.getElementById('page-login').classList.remove('hidden');
+    }
+
+    function switchPage(pageId) {
+      playTone('click');
+      appState.currentPage = pageId;
+
+      // Sembunyikan semua halaman
+      document.querySelectorAll('.app-page').forEach(el => el.classList.add('hidden'));
+      // Tampilkan halaman target
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update gaya tombol navigasi aktif
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-gold', 'text-navy', 'shadow');
+        btn.classList.add('text-white', 'hover:bg-navy-light');
+      });
+      const activeBtn = document.getElementById(`nav-${pageId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-white', 'hover:bg-navy-light');
+        activeBtn.classList.add('bg-gold', 'text-navy', 'shadow');
+      }
+
+      if (pageId === 'game') {
+        showGameLobby();
+      }
+    }
+
+    // ==================== 3. LOGIKA HALAMAN MATERI INTERAKTIF ====================
+    function switchMateriTab(tabName) {
+      playTone('click');
+      document.querySelectorAll('.materi-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`materi-content-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.materi-tab-btn').forEach(b => {
+        b.classList.remove('bg-navy', 'text-gold', 'shadow');
+        b.classList.add('text-navy', 'hover:bg-amber-100');
+      });
+      const activeTab = document.getElementById(`mtab-${tabName}`);
+      activeTab.classList.remove('text-navy', 'hover:bg-amber-100');
+      activeTab.classList.add('bg-navy', 'text-gold', 'shadow');
+    }
+
+    const unsurData = {
+      pusat: {
+        badge: 'Unsur ke-1 • Titik Tengah',
+        title: '1. Titik Pusat (O)',
+        desc: 'Titik pusat lingkaran adalah titik tertentu yang terletak tepat di tengah-tengah lingkaran. Jarak dari titik pusat ke semua titik pada lengkungan lingkaran selalu sama.',
+        tip: 'Titik pusat biasanya dilambangkan dengan huruf kapital O atau P.',
+        svgId: 'svg-el-pusat'
+      },
+      jarijari: {
+        badge: 'Unsur ke-2 • Simbol r',
+        title: '2. Jari-jari (r)',
+        desc: 'Jari-jari adalah ruas garis lurus yang menghubungkan titik pusat lingkaran dengan sembarang titik pada lengkungan tepi lingkaran.',
+        tip: 'Panjang jari-jari adalah setengah dari panjang diameter (r = d ÷ 2).',
+        svgId: 'svg-el-jarijari'
+      },
+      diameter: {
+        badge: 'Unsur ke-3 • Simbol d',
+        title: '3. Diameter (d)',
+        desc: 'Diameter adalah garis lurus yang menghubungkan dua titik pada lengkungan lingkaran dan wajib melewati titik pusat lingkaran.',
+        tip: 'Diameter membagi lingkaran menjadi dua bagian yang sama besar (d = 2 × r).',
+        svgId: 'svg-el-diameter'
+      },
+      talibusur: {
+        badge: 'Unsur ke-4 • Garis Lurus',
+        title: '4. Tali Busur',
+        desc: 'Tali busur adalah ruas garis lurus yang menghubungkan dua titik pada lengkungan lingkaran, namun tidak harus melewati titik pusat.',
+        tip: 'Diameter juga merupakan tali busur, yaitu tali busur terpanjang pada lingkaran!',
+        svgId: 'svg-el-talibusur'
+      },
+      busur: {
+        badge: 'Unsur ke-5 • Garis Lengkung',
+        title: '5. Busur Lingkaran',
+        desc: 'Busur adalah bagian garis lengkung yang terletak pada keliling lingkaran dan menghubungkan dua titik ujung tali busur.',
+        tip: 'Ada busur kecil (kurang dari setengah keliling) dan busur besar (lebih dari setengah keliling).',
+        svgId: 'svg-el-busur'
+      },
+      juring: {
+        badge: 'Unsur ke-6 • Daerah Luas',
+        title: '6. Juring Lingkaran',
+        desc: 'Juring adalah daerah di dalam lingkaran yang dibatasi oleh dua buah jari-jari dan satu busur yang diapit oleh kedua jari-jari tersebut.',
+        tip: 'Bentuk juring sangat mirip dengan potongan kue pai atau potongan pizza!',
+        svgId: 'svg-el-juring'
+      },
+      tembereng: {
+        badge: 'Unsur ke-7 • Daerah Luas',
+        title: '7. Tembereng',
+        desc: 'Tembereng adalah daerah di dalam lingkaran yang dibatasi oleh sebuah tali busur dan busur di hadapannya.',
+        tip: 'Luas tembereng dapat dicari dengan mengurangkan luas juring dengan luas segitiga di dalamnya.',
+        svgId: 'svg-el-tembereng'
+      },
+      apotema: {
+        badge: 'Unsur ke-8 • Garis Tegak Lurus',
+        title: '8. Apotema',
+        desc: 'Apotema adalah ruas garis terpendek yang ditarik tegak lurus (membentuk sudut 90°) dari titik pusat lingkaran ke sebuah tali busur.',
+        tip: 'Apotema selalu tegak lurus membagi tali busur menjadi dua bagian sama panjang.',
+        svgId: 'svg-el-apotema'
+      }
+    };
+
+    const allUnsurSvgIds = [
+      'svg-el-pusat', 'svg-el-jarijari', 'svg-el-diameter',
+      'svg-el-talibusur', 'svg-el-busur', 'svg-el-juring',
+      'svg-el-tembereng', 'svg-el-apotema'
+    ];
+
+    function selectUnsur(key) {
+      playTone('click');
+      const data = unsurData[key];
+      if (!data) return;
+
+      document.getElementById('unsur-badge').textContent = data.badge;
+      document.getElementById('unsur-title').textContent = data.title;
+      document.getElementById('unsur-desc').textContent = data.desc;
+      document.getElementById('unsur-tip').innerHTML = `
+        <i class="fa-solid fa-star text-2xl text-warmorange"></i>
+        <p class="text-sm font-semibold text-navy"><strong>Ingat Ya:</strong> ${data.tip}</p>
+      `;
+
+      // Redupkan semua elemen SVG kecuali yang dipilih
+      allUnsurSvgIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (id === data.svgId) {
+            el.style.opacity = '1';
+            el.classList.add('svg-highlight');
+          } else {
+            el.style.opacity = '0.18';
+            el.classList.remove('svg-highlight');
+          }
+        }
+      });
+    }
+
+    function resetUnsurHighlight() {
+      playTone('click');
+      allUnsurSvgIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.opacity = id === 'svg-el-juring' ? '0.65' : (id === 'svg-el-tembereng' ? '0.55' : '1');
+          el.classList.remove('svg-highlight');
+        }
+      });
+      document.getElementById('unsur-badge').textContent = 'Semua Unsur Lingkaran';
+      document.getElementById('unsur-title').textContent = 'Mengenal 8 Unsur Utama Lingkaran';
+      document.getElementById('unsur-desc').innerHTML = 'Sebuah lingkaran memiliki bagian-bagian penting yang saling berkaitan. Tekan salah satu dari <strong>8 tombol unsur</strong> di atas untuk melihat letak, ciri-ciri, dan contohnya pada gambar lingkaran di samping!';
+    }
+
+    // Laboratorium Simulasi Keliling & Luas
+    function setSimRadius(val) {
+      playTone('click');
+      document.getElementById('sim-slider').value = val;
+      updateSimulation(val);
+    }
+
+    function updateSimulation(rVal) {
+      const r = parseInt(rVal, 10);
+      const d = r * 2;
+      const isMultipleOf7 = (r % 7 === 0);
+
+      let K, L, piText;
+      if (isMultipleOf7) {
+        K = 2 * (22 / 7) * r;
+        L = (22 / 7) * r * r;
+        piText = 'Menggunakan π = 22/7 (kelipatan 7)';
+      } else {
+        K = +(2 * 3.14 * r).toFixed(2);
+        L = +(3.14 * r * r).toFixed(2);
+        piText = 'Menggunakan π = 3,14';
+      }
+
+      document.getElementById('sim-r-val').textContent = r;
+      document.getElementById('sim-d-val').textContent = d;
+      document.getElementById('sim-k-result').textContent = `${K.toLocaleString('id-ID')} cm`;
+      document.getElementById('sim-l-result').textContent = `${L.toLocaleString('id-ID')} cm²`;
+      document.getElementById('sim-pi-used').textContent = piText;
+
+      // Update ukuran lingkaran SVG (radius visual antara 15 hingga 92)
+      const visualR = Math.min(92, Math.max(15, r * 3.2));
+      const circleEl = document.getElementById('sim-circle');
+      const lineEl = document.getElementById('sim-radius-line');
+      const labelEl = document.getElementById('sim-svg-label');
+
+      circleEl.setAttribute('r', visualR);
+      lineEl.setAttribute('x2', 110 + visualR);
+      labelEl.textContent = `r = ${r} cm`;
+    }
+
+    // ==================== 4. GAME EDUKASI (1 PLAYER & 2 PLAYER SPLIT-SCREEN PID) ====================
+    function setGameMode(mode) {
+      playTone('click');
+      appState.gameMode = mode;
+      const btn1 = document.getElementById('btn-mode-1p');
+      const btn2 = document.getElementById('btn-mode-2p');
+      const p2Box = document.getElementById('p2-name-box');
+
+      if (mode === 1) {
+        btn1.className = 'px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm bg-navy text-gold shadow cursor-pointer transition';
+        btn2.className = 'px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm bg-slate-100 text-navy hover:bg-amber-100 cursor-pointer transition';
+        p2Box.classList.add('hidden');
+      } else {
+        btn2.className = 'px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm bg-warmorange text-white shadow cursor-pointer transition';
+        btn1.className = 'px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm bg-slate-100 text-navy hover:bg-amber-100 cursor-pointer transition';
+        p2Box.classList.remove('hidden');
+      }
+
+      if (!document.getElementById('game-arena').classList.contains('hidden')) {
+        showGameLobby();
+      }
+    }
+
+    function updateP2Name(val) {
+      appState.p2Name = val.trim() || 'Pemain 2';
+    }
+
+    function showGameLobby() {
+      playTone('click');
+      document.getElementById('game-arena').classList.add('hidden');
+      document.getElementById('game-lobby').classList.remove('hidden');
+      document.getElementById('btn-back-lobby').classList.add('hidden');
+    }
+
+    // Bank Soal Game
+    const aduCepatQuestions = [
+      { q: 'Jika jari-jari r = 7 cm, berapakah diameternya?', opts: ['14 cm', '3,5 cm', '21 cm', '44 cm'], ans: 0 },
+      { q: 'Keliling lingkaran dengan r = 7 cm (π = 22/7) adalah...', opts: ['22 cm', '44 cm', '154 cm', '88 cm'], ans: 1 },
+      { q: 'Luas lingkaran dengan r = 7 cm (π = 22/7) adalah...', opts: ['44 cm²', '77 cm²', '154 cm²', '308 cm²'], ans: 2 },
+      { q: 'Jika diameter lingkaran 20 cm, maka jari-jarinya adalah...', opts: ['40 cm', '10 cm', '5 cm', '62,8 cm'], ans: 1 },
+      { q: 'Keliling lingkaran dengan diameter d = 10 cm (π = 3,14) adalah...', opts: ['31,4 cm', '314 cm', '15,7 cm', '62,8 cm'], ans: 0 },
+      { q: 'Luas lingkaran dengan jari-jari r = 10 cm (π = 3,14) adalah...', opts: ['31,4 cm²', '62,8 cm²', '314 cm²', '100 cm²'], ans: 2 },
+      { q: 'Rumus Keliling Lingkaran adalah...', opts: ['π × r²', '2 × π × r', 'r ÷ 2', 'π × r'], ans: 1 },
+      { q: 'Jika r = 14 cm, berapakah keliling lingkarannya?', opts: ['44 cm', '88 cm', '616 cm', '28 cm'], ans: 1 },
+      { q: 'Nilai perbandingan Keliling dibagi Diameter (K ÷ d) adalah...', opts: ['r', '2r', 'π (phi)', 'd'], ans: 2 },
+      { q: 'Jika diameter d = 28 cm, maka jari-jari r adalah...', opts: ['56 cm', '14 cm', '7 cm', '88 cm'], ans: 1 }
+    ];
+
+    const tebakGambarQuestions = [
+      { el: 'svg-el-pusat', label: 'Titik tengah berwarna biru (O)', opts: ['Titik Pusat', 'Apotema', 'Juring', 'Tembereng'], ans: 0 },
+      { el: 'svg-el-jarijari', label: 'Garis hijau dari O ke tepi lingkaran', opts: ['Diameter', 'Tali Busur', 'Jari-jari (r)', 'Busur'], ans: 2 },
+      { el: 'svg-el-diameter', label: 'Garis merah membelah 2 lingkaran lewat pusat', opts: ['Tali Busur', 'Diameter (d)', 'Apotema', 'Juring'], ans: 1 },
+      { el: 'svg-el-juring', label: 'Daerah arsiran kuning seperti potongan pizza', opts: ['Tembereng', 'Busur', 'Juring', 'Apotema'], ans: 2 },
+      { el: 'svg-el-tembereng', label: 'Daerah arsiran ungu di bagian bawah', opts: ['Juring', 'Tembereng', 'Diameter', 'Titik Pusat'], ans: 1 },
+      { el: 'svg-el-apotema', label: 'Garis putus-putus tegak lurus dari pusat ke tali busur', opts: ['Apotema', 'Jari-jari', 'Busur', 'Diameter'], ans: 0 },
+      { el: 'svg-el-busur', label: 'Garis lengkung oranye tebal di tepi lingkaran', opts: ['Tali Busur', 'Busur', 'Juring', 'Apotema'], ans: 1 },
+      { el: 'svg-el-talibusur', label: 'Garis lurus merah menghubungkan 2 titik tanpa lewat pusat', opts: ['Diameter', 'Jari-jari', 'Tali Busur', 'Busur'], ans: 2 }
+    ];
+
+    let gameSession = {};
+
+    function startGame(type) {
+      playTone('click');
+      document.getElementById('game-lobby').classList.add('hidden');
+      document.getElementById('game-arena').classList.remove('hidden');
+      document.getElementById('btn-back-lobby').classList.remove('hidden');
+
+      if (type === 'aducepat') initAduCepat();
+      else if (type === 'tebakgambar') initTebakGambar();
+      else if (type === 'puzzle') initPuzzleGame();
+      else if (type === 'detektif') initDetektifGame();
+    }
+
+    // --- GAME 1: ADU CEPAT (1P & 2P SPLIT SCREEN BERSAMAAN DI PID) ---
+    function initAduCepat() {
+      const shuffled = [...aduCepatQuestions].sort(() => Math.random() - 0.5).slice(0, 7);
+      gameSession = {
+        type: 'aducepat',
+        questions: shuffled,
+        index: 0,
+        p1Score: 0,
+        p2Score: 0,
+        locked: false
+      };
+      renderAduCepat();
+    }
+
+    function renderAduCepat() {
+      const arena = document.getElementById('game-arena');
+      if (gameSession.index >= gameSession.questions.length) {
+        renderGameOver(gameSession.p1Score, gameSession.p2Score, 'Adu Cepat Matematika');
+        return;
+      }
+
+      const curr = gameSession.questions[gameSession.index];
+      const p1Name = appState.studentName || 'Pemain 1';
+      const p2Name = appState.p2Name || 'Pemain 2';
+
+      if (appState.gameMode === 1) {
+        // MODE 1 PLAYER
+        arena.innerHTML = `
+          <div class="bg-navy text-white px-6 py-3 flex justify-between items-center">
+            <span class="font-display font-bold text-gold">ADU CEPAT • SOAL ${gameSession.index + 1}/${gameSession.questions.length}</span>
+            <span class="bg-freshgreen px-4 py-1 rounded-full font-bold">Skor ${p1Name}: ${gameSession.p1Score}</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center justify-center p-6 max-w-3xl mx-auto w-full text-center">
+            <div class="bg-amber-50 border-2 border-navy rounded-3xl p-6 w-full shadow-sm mb-6">
+              <h3 class="font-display text-2xl md:text-3xl font-bold text-navy">${curr.q}</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              ${curr.opts.map((opt, i) => `
+                <button onclick="answerAduCepat1P(${i})" class="btn-3d bg-white hover:bg-gold border-4 border-navy text-navy font-display font-bold text-xl py-5 px-6 rounded-2xl shadow-md cursor-pointer transition">
+                  ${String.fromCharCode(65 + i)}. ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // MODE 2 PLAYER SPLIT-SCREEN PID (KIRI VS KANAN)
+        arena.innerHTML = `
+          <!-- Header Tarik Tambang Skor -->
+          <div class="bg-navy text-white px-4 py-2.5 flex items-center justify-between gap-4">
+            <div class="font-display font-bold text-cyan-300 text-sm md:text-lg">${p1Name}: <span class="text-2xl">${gameSession.p1Score}</span></div>
+            <div class="flex-1 max-w-md bg-navy-dark h-5 rounded-full overflow-hidden border-2 border-gold flex">
+              <div style="width: ${50 + (gameSession.p1Score - gameSession.p2Score) * 5}%" class="bg-cyan-400 h-full transition-all duration-300"></div>
+              <div class="flex-1 bg-warmorange h-full"></div>
+            </div>
+            <div class="font-display font-bold text-orange-300 text-sm md:text-lg"><span class="text-2xl">${gameSession.p2Score}</span> :${p2Name}</div>
+          </div>
+
+          <!-- Kotak Soal Tengah -->
+          <div class="bg-gold border-b-4 border-navy py-3 px-4 text-center">
+            <span class="text-xs font-bold uppercase text-navy/80">Soal ${gameSession.index + 1} dari ${gameSession.questions.length} • Sentuh Jawaban Tercepat!</span>
+            <h3 class="font-display text-xl md:text-2xl font-bold text-navy mt-0.5">${curr.q}</h3>
+          </div>
+
+          <!-- Area Split Screen Kiri (P1) & Kanan (P2) -->
+          <div class="flex-1 grid grid-cols-2 divide-x-4 divide-navy overflow-hidden">
+            <!-- Sisi Pemain 1 (Kiri) -->
+            <div class="bg-sky-50 p-3 md:p-5 flex flex-col justify-between">
+              <div class="text-center font-display font-bold text-navy bg-cyan-200 py-1.5 rounded-xl text-sm md:text-base">
+                <i class="fa-solid fa-hand-point-up mr-1"></i> AREA ${p1Name.toUpperCase()}
+              </div>
+              <div class="grid grid-cols-1 gap-2.5 my-auto">
+                ${curr.opts.map((opt, i) => `
+                  <button onclick="answerAduCepat2P(1, ${i})" class="btn-3d bg-white hover:bg-cyan-200 border-3 border-navy text-navy font-display font-bold text-base md:text-xl py-3.5 px-4 rounded-2xl shadow cursor-pointer">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Sisi Pemain 2 (Kanan) -->
+            <div class="bg-orange-50 p-3 md:p-5 flex flex-col justify-between">
+              <div class="text-center font-display font-bold text-navy bg-orange-200 py-1.5 rounded-xl text-sm md:text-base">
+                <i class="fa-solid fa-hand-point-up mr-1"></i> AREA ${p2Name.toUpperCase()}
+              </div>
+              <div class="grid grid-cols-1 gap-2.5 my-auto">
+                ${curr.opts.map((opt, i) => `
+                  <button onclick="answerAduCepat2P(2, ${i})" class="btn-3d bg-white hover:bg-orange-200 border-3 border-warmorange text-navy font-display font-bold text-base md:text-xl py-3.5 px-4 rounded-2xl shadow cursor-pointer">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerAduCepat1P(choice) {
+      if (gameSession.locked) return;
+      gameSession.locked = true;
+      const curr = gameSession.questions[gameSession.index];
+      if (choice === curr.ans) {
+        playTone('correct');
+        gameSession.p1Score += 100;
+        showToast('Benar! +100 Poin', 'fa-check-circle text-green-400');
+      } else {
+        playTone('wrong');
+        showToast(`Kurang tepat! Jawaban: ${curr.opts[curr.ans]}`, 'fa-circle-xmark text-red-400');
+      }
+      setTimeout(() => {
+        gameSession.index++;
+        gameSession.locked = false;
+        renderAduCepat();
+      }, 900);
+    }
+
+    function answerAduCepat2P(player, choice) {
+      if (gameSession.locked) return;
+      const curr = gameSession.questions[gameSession.index];
+      if (choice === curr.ans) {
+        gameSession.locked = true;
+        playTone('correct');
+        if (player === 1) {
+          gameSession.p1Score += 100;
+          showToast(`${appState.studentName} Lebih Cepat & Benar! +100`, 'fa-bolt text-cyan-300');
+        } else {
+          gameSession.p2Score += 100;
+          showToast(`${appState.p2Name} Lebih Cepat & Benar! +100`, 'fa-bolt text-orange-300');
+        }
+        setTimeout(() => {
+          gameSession.index++;
+          gameSession.locked = false;
+          renderAduCepat();
+        }, 950);
+      } else {
+        playTone('wrong');
+        if (player === 1) gameSession.p1Score = Math.max(0, gameSession.p1Score - 25);
+        else gameSession.p2Score = Math.max(0, gameSession.p2Score - 25);
+        showToast(`Pemain ${player} salah! (-25 poin)`, 'fa-triangle-exclamation text-red-400');
+        renderAduCepat();
+      }
+    }
+
+    // --- GAME 2: TEBAK GAMBAR UNSUR LINGKARAN ---
+    function initTebakGambar() {
+      const shuffled = [...tebakGambarQuestions].sort(() => Math.random() - 0.5).slice(0, 6);
+      gameSession = {
+        type: 'tebakgambar',
+        questions: shuffled,
+        index: 0,
+        p1Score: 0,
+        p2Score: 0,
+        turn: 1 // Untuk mode 2P bergantian
+      };
+      renderTebakGambar();
+    }
+
+    function renderTebakGambar() {
+      const arena = document.getElementById('game-arena');
+      if (gameSession.index >= gameSession.questions.length) {
+        renderGameOver(gameSession.p1Score, gameSession.p2Score, 'Tebak Gambar Unsur');
+        return;
+      }
+
+      const curr = gameSession.questions[gameSession.index];
+      const activePlayerName = gameSession.turn === 1 ? appState.studentName : appState.p2Name;
+
+      // Helper opacity SVG
+      const op = (id) => (curr.el === id ? '1' : '0.12');
+      const glow = (id) => (curr.el === id ? 'svg-highlight' : '');
+
+      arena.innerHTML = `
+        <div class="bg-freshgreen text-white px-5 py-2.5 flex justify-between items-center">
+          <span class="font-display font-bold">TEBAK GAMBAR • ${gameSession.index + 1}/${gameSession.questions.length}</span>
+          ${appState.gameMode === 2
+            ? `<span class="bg-navy text-gold px-4 py-1 rounded-full font-bold text-sm">Giliran: ${activePlayerName} | P1: ${gameSession.p1Score} - P2: ${gameSession.p2Score}</span>`
+            : `<span class="bg-navy text-gold px-4 py-1 rounded-full font-bold text-sm">Skor: ${gameSession.p1Score}</span>`
+          }
+        </div>
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-4 p-4 items-center overflow-y-auto">
+          <div class="md:col-span-5 flex flex-col items-center">
+            <svg viewBox="0 0 300 300" class="w-56 h-56 md:w-64 md:h-64 bg-cream rounded-3xl border-2 border-navy/20 p-2">
+              <circle cx="150" cy="150" r="115" fill="#FFFFFF" stroke="#0B2D6B" stroke-width="4" />
+              <path d="M 150 150 L 265 150 A 115 115 0 0 0 231 69 Z" fill="#FACC15" opacity="${op('svg-el-juring')}" class="${glow('svg-el-juring')}" />
+              <path d="M 62 225 A 115 115 0 0 0 238 225 Z" fill="#C084FC" opacity="${op('svg-el-tembereng')}" class="${glow('svg-el-tembereng')}" />
+              <path d="M 69 69 A 115 115 0 0 1 150 35" fill="none" stroke="#F97316" stroke-width="11" stroke-linecap="round" opacity="${op('svg-el-busur')}" class="${glow('svg-el-busur')}" />
+              <line x1="69" y1="69" x2="231" y2="69" stroke="#EF4444" stroke-width="6" opacity="${op('svg-el-talibusur')}" class="${glow('svg-el-talibusur')}" />
+              <line x1="35" y1="150" x2="265" y2="150" stroke="#DC2626" stroke-width="6" opacity="${op('svg-el-diameter')}" class="${glow('svg-el-diameter')}" />
+              <line x1="150" y1="150" x2="231" y2="69" stroke="#16A34A" stroke-width="6" opacity="${op('svg-el-jarijari')}" class="${glow('svg-el-jarijari')}" />
+              <line x1="150" y1="150" x2="150" y2="225" stroke="#1D4ED8" stroke-width="5" stroke-dasharray="6,4" opacity="${op('svg-el-apotema')}" class="${glow('svg-el-apotema')}" />
+              <circle cx="150" cy="150" r="9" fill="#0B2D6B" opacity="${op('svg-el-pusat')}" class="${glow('svg-el-pusat')}" />
+            </svg>
+          </div>
+          <div class="md:col-span-7 flex flex-col justify-center space-y-4">
+            <div class="bg-amber-50 border-2 border-navy p-4 rounded-2xl">
+              <span class="text-xs font-bold text-warmorange uppercase">Petunjuk Visual:</span>
+              <h3 class="font-display text-xl md:text-2xl font-bold text-navy mt-1">Unsur apakah yang disorot pada gambar?</h3>
+              <p class="text-sm text-slate-600 mt-1">(${curr.label})</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${curr.opts.map((opt, i) => `
+                <button onclick="answerTebakGambar(${i})" class="btn-3d bg-white hover:bg-gold border-3 border-navy text-navy font-display font-bold text-lg py-4 px-5 rounded-2xl shadow cursor-pointer">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerTebakGambar(choice) {
+      const curr = gameSession.questions[gameSession.index];
+      if (choice === curr.ans) {
+        playTone('correct');
+        if (gameSession.turn === 1) gameSession.p1Score += 100;
+        else gameSession.p2Score += 100;
+        showToast('Tepat Sekali! +100 Poin', 'fa-check-circle text-green-400');
+      } else {
+        playTone('wrong');
+        showToast(`Salah! Itu adalah ${curr.opts[curr.ans]}`, 'fa-circle-xmark text-red-400');
+      }
+      gameSession.index++;
+      if (appState.gameMode === 2) {
+        gameSession.turn = gameSession.turn === 1 ? 2 : 1;
+      }
+      renderTebakGambar();
+    }
+
+    // --- GAME 3: SUSUN PUZZLE LINGKARAN & RUMUS ---
+    function initPuzzleGame() {
+      const pairs = [
+        { id: 'k', slot: 'Rumus Keliling Lingkaran', piece: 'K = 2πr atau πd' },
+        { id: 'l', slot: 'Rumus Luas Lingkaran', piece: 'L = π × r²' },
+        { id: 'd', slot: 'Hubungan Diameter & Jari-jari', piece: 'd = 2r  |  r = d ÷ 2' },
+        { id: 'pi', slot: 'Nilai Konstanta Phi (π)', piece: '3,14 atau 22/7' },
+        { id: 'jur', slot: 'Daerah dibatasi 2 jari-jari & busur', piece: 'Juring Lingkaran' },
+        { id: 'apo', slot: 'Garis tegak lurus pusat ke tali busur', piece: 'Apotema' }
+      ];
+      gameSession = {
+        type: 'puzzle',
+        pairs: pairs,
+        pieces: [...pairs].sort(() => Math.random() - 0.5),
+        selectedPieceId: null,
+        matchedIds: [],
+        p1Score: 0,
+        p2Score: 0,
+        turn: 1
+      };
+      renderPuzzleGame();
+    }
+
+    function renderPuzzleGame() {
+      const arena = document.getElementById('game-arena');
+      if (gameSession.matchedIds.length === gameSession.pairs.length) {
+        renderGameOver(gameSession.p1Score, gameSession.p2Score, 'Susun Puzzle Lingkaran');
+        return;
+      }
+
+      const activeName = gameSession.turn === 1 ? appState.studentName : appState.p2Name;
+
+      arena.innerHTML = `
+        <div class="bg-warmorange text-white px-5 py-2.5 flex justify-between items-center">
+          <span class="font-display font-bold">SUSUN PUZZLE RUMUS & UNSUR (${gameSession.matchedIds.length}/${gameSession.pairs.length})</span>
+          <span class="bg-navy text-gold px-4 py-1 rounded-full font-bold text-xs md:text-sm">
+            ${appState.gameMode === 2 ? `Giliran: ${activeName} | P1: ${gameSession.p1Score} - P2: ${gameSession.p2Score}` : `Skor: ${gameSession.p1Score}`}
+          </span>
+        </div>
+        <div class="p-3 bg-amber-50 border-b border-amber-200 text-center text-xs md:text-sm font-bold text-navy">
+          Langkah 1: Sentuh kepingan puzzle di sebelah KIRI &bull; Langkah 2: Sentuh papan pasangannya di sebelah KANAN!
+        </div>
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 p-4 overflow-y-auto">
+          <!-- Kepingan Puzzle (Kiri) -->
+          <div class="space-y-2.5">
+            <h4 class="font-display font-bold text-navy text-sm uppercase">Kepingan Jawaban:</h4>
+            ${gameSession.pieces.map(p => {
+              const isMatched = gameSession.matchedIds.includes(p.id);
+              const isSelected = gameSession.selectedPieceId === p.id;
+              if (isMatched) {
+                return `<div class="p-3.5 rounded-2xl bg-slate-100 text-slate-400 font-bold text-center border-2 border-dashed border-slate-300"><i class="fa-solid fa-check mr-1"></i> Terpasang</div>`;
+              }
+              return `
+                <button onclick="selectPuzzlePiece('${p.id}')" class="w-full p-3.5 rounded-2xl font-display font-bold text-base md:text-lg text-left transition cursor-pointer flex items-center justify-between ${isSelected ? 'bg-gold text-navy border-4 border-navy scale-[1.02] shadow-lg' : 'bg-navy text-white hover:bg-navy-light border-2 border-navy'}">
+                  <span><i class="fa-solid fa-puzzle-piece mr-2 text-gold"></i>${p.piece}</span>
+                  ${isSelected ? '<span class="text-xs bg-navy text-gold px-2 py-0.5 rounded-full">Dipilih</span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Papan Target Puzzle (Kanan) -->
+          <div class="space-y-2.5">
+            <h4 class="font-display font-bold text-navy text-sm uppercase">Papan Pasangan:</h4>
+            ${gameSession.pairs.map(slot => {
+              const isMatched = gameSession.matchedIds.includes(slot.id);
+              return `
+                <button onclick="matchPuzzleSlot('${slot.id}')" ${isMatched ? 'disabled' : ''} class="w-full p-3.5 rounded-2xl text-left transition flex items-center justify-between ${isMatched ? 'bg-green-100 border-2 border-freshgreen text-freshgreen-dark font-bold' : 'bg-cream hover:bg-amber-100 border-2 border-dashed border-navy text-navy font-semibold cursor-pointer'}">
+                  <span class="text-sm md:text-base">${slot.slot}</span>
+                  ${isMatched ? `<span class="bg-freshgreen text-white text-xs px-2.5 py-1 rounded-xl font-bold">${slot.piece}</span>` : '<span class="text-xs text-slate-400">Sentuh di sini</span>'}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPuzzlePiece(id) {
+      playTone('click');
+      gameSession.selectedPieceId = id;
+      renderPuzzleGame();
+    }
+
+    function matchPuzzleSlot(slotId) {
+      if (!gameSession.selectedPieceId) {
+        showToast('Pilih dulu kepingan puzzle di sebelah kiri!', 'fa-hand-pointer text-gold');
+        return;
+      }
+      if (gameSession.selectedPieceId === slotId) {
+        playTone('correct');
+        gameSession.matchedIds.push(slotId);
+        gameSession.selectedPieceId = null;
+        if (gameSession.turn === 1) gameSession.p1Score += 100;
+        else gameSession.p2Score += 100;
+        showToast('Cocok! +100 Poin', 'fa-puzzle-piece text-green-400');
+        if (appState.gameMode === 2) gameSession.turn = gameSession.turn === 1 ? 2 : 1;
+        renderPuzzleGame();
+      } else {
+        playTone('wrong');
+        gameSession.selectedPieceId = null;
+        showToast('Belum cocok! Coba pasangkan lagi.', 'fa-circle-xmark text-red-400');
+        if (appState.gameMode === 2) gameSession.turn = gameSession.turn === 1 ? 2 : 1;
+        renderPuzzleGame();
+      }
+    }
+
+    // --- GAME 4: DETEKTIF BENDA LINGKARAN ---
+    function initDetektifGame() {
+      const items = [
+        { name: 'Roda Sepeda', icon: 'fa-bicycle', isCircle: true, info: 'Roda berbentuk lingkaran agar dapat menggelinding mulus.' },
+        { name: 'Papan Tulis Persegi Panjang', icon: 'fa-chalkboard', isCircle: false, info: 'Papan tulis memiliki 4 sudut siku-siku (persegi panjang).' },
+        { name: 'Jam Dinding Bundar', icon: 'fa-clock', isCircle: true, info: 'Lintasan ujung jarum jam membentuk lingkaran penuh.' },
+        { name: 'Piring Makan', icon: 'fa-compact-disc', isCircle: true, info: 'Piring memiliki tepi melingkar berjarak sama dari pusatnya.' },
+        { name: 'Buku Pelajaran', icon: 'fa-book', isCircle: false, info: 'Buku berbentuk persegi panjang, bukan lingkaran.' },
+        { name: 'Taman Bundar Kota', icon: 'fa-tree', isCircle: true, info: 'Taman bundar menerapkan rumus keliling untuk pagar & luas untuk rumput.' }
+      ].sort(() => Math.random() - 0.5);
+
+      gameSession = {
+        type: 'detektif',
+        items: items,
+        index: 0,
+        p1Score: 0,
+        p2Score: 0,
+        turn: 1
+      };
+      renderDetektifGame();
+    }
+
+    function renderDetektifGame() {
+      const arena = document.getElementById('game-arena');
+      if (gameSession.index >= gameSession.items.length) {
+        renderGameOver(gameSession.p1Score, gameSession.p2Score, 'Detektif Benda Lingkaran');
+        return;
+      }
+
+      const curr = gameSession.items[gameSession.index];
+      const activeName = gameSession.turn === 1 ? appState.studentName : appState.p2Name;
+
+      arena.innerHTML = `
+        <div class="bg-purple-700 text-white px-5 py-2.5 flex justify-between items-center">
+          <span class="font-display font-bold">DETEKTIF BENDA • ${gameSession.index + 1}/${gameSession.items.length}</span>
+          <span class="bg-gold text-navy px-4 py-1 rounded-full font-bold text-xs md:text-sm">
+            ${appState.gameMode === 2 ? `Giliran: ${activeName} | P1: ${gameSession.p1Score} - P2: ${gameSession.p2Score}` : `Skor: ${gameSession.p1Score}`}
+          </span>
+        </div>
+        <div class="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-2xl mx-auto w-full">
+          <div class="w-28 h-28 rounded-3xl bg-purple-100 text-purple-700 flex items-center justify-center text-6xl shadow-inner border-4 border-purple-300 mb-4 animate-float">
+            <i class="fa-solid ${curr.icon}"></i>
+          </div>
+          <h3 class="font-display text-3xl font-bold text-navy mb-2">${curr.name}</h3>
+          <p class="text-slate-600 mb-6">Apakah benda ini berbentuk <strong>Lingkaran</strong>?</p>
+
+          <div class="grid grid-cols-2 gap-4 w-full">
+            <button onclick="answerDetektif(true)" class="btn-3d bg-freshgreen hover:bg-freshgreen-dark text-white font-display font-bold text-xl py-5 rounded-2xl shadow-lg border-b-4 border-green-900 cursor-pointer">
+              <i class="fa-solid fa-circle-check mr-2"></i> YA, LINGKARAN
+            </button>
+            <button onclick="answerDetektif(false)" class="btn-3d bg-red-600 hover:bg-red-700 text-white font-display font-bold text-xl py-5 rounded-2xl shadow-lg border-b-4 border-red-900 cursor-pointer">
+              <i class="fa-solid fa-circle-xmark mr-2"></i> BUKAN LINGKARAN
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerDetektif(ansBool) {
+      const curr = gameSession.items[gameSession.index];
+      if (ansBool === curr.isCircle) {
+        playTone('correct');
+        if (gameSession.turn === 1) gameSession.p1Score += 100;
+        else gameSession.p2Score += 100;
+        showToast(`Benar! ${curr.info}`, 'fa-magnifying-glass text-green-400');
+      } else {
+        playTone('wrong');
+        showToast(`Kurang tepat! ${curr.info}`, 'fa-circle-xmark text-red-400');
+      }
+      gameSession.index++;
+      if (appState.gameMode === 2) gameSession.turn = gameSession.turn === 1 ? 2 : 1;
+      renderDetektifGame();
+    }
+
+    // LAYAR KEMENANGAN GAME (1P & 2P)
+    function renderGameOver(p1Score, p2Score, gameTitle) {
+      playTone('win');
+      const arena = document.getElementById('game-arena');
+      const p1Name = appState.studentName || 'Pemain 1';
+      const p2Name = appState.p2Name || 'Pemain 2';
+
+      let winnerBanner = '';
+      if (appState.gameMode === 1) {
+        winnerBanner = `
+          <div class="text-gold font-display text-4xl md:text-5xl font-bold my-2">SKOR AKHIR: ${p1Score}</div>
+          <p class="text-blue-100 text-lg">Hebat sekali, <strong>${p1Name}</strong>! Terus asah kemampuanmu!</p>
+        `;
+      } else {
+        let winText = p1Score > p2Score ? `PEMENANG: ${p1Name.toUpperCase()}!` : (p2Score > p1Score ? `PEMENANG: ${p2Name.toUpperCase()}!` : 'HASIL SERI (DRAW)!');
+        winnerBanner = `
+          <div class="bg-gold text-navy font-display text-2xl md:text-4xl font-bold px-6 py-2 rounded-2xl inline-block my-2 shadow">${winText}</div>
+          <div class="flex justify-center gap-6 mt-3 text-xl font-display">
+            <div class="bg-navy-dark px-5 py-3 rounded-2xl border border-cyan-400 text-cyan-300">${p1Name}: <strong>${p1Score}</strong></div>
+            <div class="bg-navy-dark px-5 py-3 rounded-2xl border border-orange-400 text-orange-300">${p2Name}: <strong>${p2Score}</strong></div>
+          </div>
+        `;
+      }
+
+      arena.innerHTML = `
+        <div class="flex-1 bg-gradient-to-br from-navy via-navy-light to-navy text-white flex flex-col items-center justify-center p-6 text-center">
+          <div class="w-20 h-20 rounded-full bg-gold text-navy flex items-center justify-center text-4xl shadow-xl mb-3 animate-bounce">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <span class="text-xs uppercase tracking-widest text-blue-200 font-bold">Permainan Selesai • ${gameTitle}</span>
+          ${winnerBanner}
+          <div class="flex gap-4 mt-6">
+            <button onclick="startGame('${gameSession.type}')" class="btn-3d bg-freshgreen hover:bg-freshgreen-dark text-white font-display font-bold px-6 py-3.5 rounded-2xl shadow-lg border-b-4 border-green-900 cursor-pointer">
+              <i class="fa-solid fa-rotate-right mr-1.5"></i> Main Lagi
+            </button>
+            <button onclick="showGameLobby()" class="btn-3d bg-white hover:bg-amber-100 text-navy font-display font-bold px-6 py-3.5 rounded-2xl shadow-lg border-b-4 border-slate-300 cursor-pointer">
+              <i class="fa-solid fa-grid-2 mr-1.5"></i> Pilih Game Lain
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 5. LATIHAN SOAL (15 PILIHAN GANDA + 5 ISIAN) ====================
+    const mcQuestions = [
+      {
+        q: 'Himpunan semua titik pada bidang datar yang berjarak sama terhadap suatu titik tertentu disebut...',
+        opts: ['Segitiga', 'Lingkaran', 'Persegi', 'Elips'],
+        ans: 1,
+        exp: 'Lingkaran adalah himpunan titik yang berjarak sama dari titik pusat.'
+      },
+      {
+        q: 'Ruas garis lurus yang menghubungkan titik pusat lingkaran dengan suatu titik pada keliling lingkaran disebut...',
+        opts: ['Diameter', 'Tali busur', 'Jari-jari (r)', 'Apotema'],
+        ans: 2,
+        exp: 'Jari-jari (r) menghubungkan titik pusat (O) dengan titik pada tepi lingkaran.'
+      },
+      {
+        q: 'Garis lurus yang menghubungkan dua titik pada lingkaran dan melewati titik pusat disebut...',
+        opts: ['Diameter (d)', 'Busur', 'Juring', 'Tembereng'],
+        ans: 0,
+        exp: 'Diameter melewati titik pusat dan panjangnya sama dengan 2 kali jari-jari (d = 2r).'
+      },
+      {
+        q: 'Daerah di dalam lingkaran yang dibatasi oleh dua jari-jari dan sebuah busur disebut...',
+        opts: ['Tembereng', 'Juring', 'Apotema', 'Tali busur'],
+        ans: 1,
+        exp: 'Juring dibatasi oleh dua jari-jari dan satu busur lingkaran.'
+      },
+      {
+        q: 'Daerah di dalam lingkaran yang dibatasi oleh sebuah tali busur dan busur lingkaran disebut...',
+        opts: ['Juring', 'Diameter', 'Tembereng', 'Titik pusat'],
+        ans: 2,
+        exp: 'Tembereng terletak di antara tali busur dan busur di hadapannya.'
+      },
+      {
+        q: 'Jarak terpendek (tegak lurus) dari titik pusat lingkaran ke sebuah tali busur disebut...',
+        opts: ['Jari-jari', 'Apotema', 'Busur', 'Diameter'],
+        ans: 1,
+        exp: 'Apotema selalu tegak lurus dari titik pusat ke tali busur.'
+      },
+      {
+        q: 'Jika panjang jari-jari sebuah lingkaran adalah 14 cm, maka panjang diameternya adalah...',
+        opts: ['7 cm', '21 cm', '28 cm', '44 cm'],
+        ans: 2,
+        exp: 'd = 2 × r = 2 × 14 cm = 28 cm.'
+      },
+      {
+        q: 'Jika diameter sebuah piring adalah 24 cm, maka panjang jari-jarinya adalah...',
+        opts: ['12 cm', '48 cm', '6 cm', '24 cm'],
+        ans: 0,
+        exp: 'r = d ÷ 2 = 24 ÷ 2 = 12 cm.'
+      },
+      {
+        q: 'Keliling lingkaran dengan panjang jari-jari r = 7 cm (π = 22/7) adalah...',
+        opts: ['22 cm', '44 cm', '154 cm', '88 cm'],
+        ans: 1,
+        exp: 'K = 2 × π × r = 2 × (22/7) × 7 = 44 cm.'
+      },
+      {
+        q: 'Luas lingkaran dengan panjang jari-jari r = 7 cm (π = 22/7) adalah...',
+        opts: ['44 cm²', '77 cm²', '154 cm²', '308 cm²'],
+        ans: 2,
+        exp: 'L = π × r² = (22/7) × 7 × 7 = 154 cm².'
+      },
+      {
+        q: 'Sebuah lingkaran memiliki diameter d = 20 cm. Keliling lingkaran tersebut adalah... (π = 3,14)',
+        opts: ['31,4 cm', '62,8 cm', '314 cm', '125,6 cm'],
+        ans: 1,
+        exp: 'K = π × d = 3,14 × 20 = 62,8 cm.'
+      },
+      {
+        q: 'Luas sebuah lingkaran yang memiliki jari-jari r = 10 cm adalah... (π = 3,14)',
+        opts: ['31,4 cm²', '62,8 cm²', '314 cm²', '1.256 cm²'],
+        ans: 2,
+        exp: 'L = π × r² = 3,14 × 10² = 3,14 × 100 = 314 cm².'
+      },
+      {
+        q: 'Sebuah taman berbentuk lingkaran berjari-jari 14 m. Di sekeliling taman akan dipasang pagar. Panjang pagar yang dibutuhkan adalah... (π = 22/7)',
+        opts: ['44 m', '88 m', '616 m', '176 m'],
+        ans: 1,
+        exp: 'Panjang pagar = Keliling = 2 × (22/7) × 14 = 88 m.'
+      },
+      {
+        q: 'Roda sepeda memiliki diameter 70 cm. Jika roda berputar 1 kali penuh, jarak yang ditempuh sepeda adalah... (π = 22/7)',
+        opts: ['110 cm', '220 cm', '385 cm', '440 cm'],
+        ans: 1,
+        exp: 'Jarak 1 putaran = Keliling = π × d = (22/7) × 70 = 220 cm.'
+      },
+      {
+        q: 'Keliling sebuah lingkaran diketahui 88 cm. Panjang jari-jari lingkaran tersebut adalah... (π = 22/7)',
+        opts: ['7 cm', '14 cm', '21 cm', '28 cm'],
+        ans: 1,
+        exp: 'K = 2πr → 88 = 2 × (22/7) × r → 88 = (44/7)r → r = 88 × 7 ÷ 44 = 14 cm.'
+      }
+    ];
+
+    const essayQuestions = [
+      {
+        q: 'Tali busur terpanjang yang melewati titik pusat lingkaran disebut...',
+        ans: ['diameter'],
+        displayAns: 'Diameter',
+        exp: 'Diameter adalah tali busur terpanjang yang melalui titik pusat.'
+      },
+      {
+        q: 'Jika jari-jari lingkaran adalah 15 cm, berapakah panjang diameternya? (tulis angkanya saja dalam cm)',
+        ans: ['30', '30 cm'],
+        displayAns: '30',
+        exp: 'd = 2 × r = 2 × 15 = 30 cm.'
+      },
+      {
+        q: 'Hitunglah keliling lingkaran dengan diameter 14 cm! (gunakan π = 22/7, tulis angkanya saja)',
+        ans: ['44', '44 cm'],
+        displayAns: '44',
+        exp: 'K = π × d = (22/7) × 14 = 44 cm.'
+      },
+      {
+        q: 'Hitunglah luas lingkaran yang berjari-jari 14 cm! (gunakan π = 22/7, tulis angkanya saja)',
+        ans: ['616', '616 cm2', '616 cm²'],
+        displayAns: '616',
+        exp: 'L = π × r² = (22/7) × 14 × 14 = 22 × 2 × 14 = 616 cm².'
+      },
+      {
+        q: 'Nilai perbandingan antara keliling lingkaran dengan diameternya (K ÷ d) dilambangkan dengan huruf Yunani yang dibaca...',
+        ans: ['phi', 'pi', 'π'],
+        displayAns: 'Phi (π)',
+        exp: 'Konstanta π (dibaca phi atau pi) merupakan rasio keliling terhadap diameter.'
+      }
+    ];
+
+    function renderQuiz() {
+      const mcContainer = document.getElementById('quiz-mc-list');
+      const essayContainer = document.getElementById('quiz-essay-list');
+
+      mcContainer.innerHTML = mcQuestions.map((item, idx) => `
+        <div id="mc-card-${idx}" class="bg-white rounded-3xl p-5 shadow-sm border-2 border-navy/15">
+          <div class="flex items-start gap-3 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-navy text-gold font-display font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <p class="font-bold text-navy text-base md:text-lg leading-snug">${item.q}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-11">
+            ${item.opts.map((opt, optIdx) => `
+              <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-slate-200 hover:border-navy hover:bg-cream cursor-pointer transition">
+                <input type="radio" name="mc-${idx}" value="${optIdx}" onchange="updateAnsweredCount()" class="w-5 h-5 accent-navy cursor-pointer" />
+                <span class="font-semibold text-slate-800 text-sm md:text-base">${String.fromCharCode(65 + optIdx)}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mc-feedback-${idx}" class="hidden mt-3 sm:ml-11 p-3 rounded-xl text-sm font-semibold"></div>
+        </div>
+      `).join('');
+
+      essayContainer.innerHTML = essayQuestions.map((item, idx) => `
+        <div id="essay-card-${idx}" class="bg-white rounded-3xl p-5 shadow-sm border-2 border-navy/15">
+          <div class="flex items-start gap-3 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-warmorange text-white font-display font-bold flex items-center justify-center shrink-0">${16 + idx}</span>
+            <p class="font-bold text-navy text-base md:text-lg leading-snug">${item.q}</p>
+          </div>
+          <div class="pl-0 sm:pl-11">
+            <input type="text" id="essay-input-${idx}" oninput="updateAnsweredCount()" placeholder="Ketik jawaban singkatmu di sini..." class="w-full sm:w-80 px-4 py-2.5 bg-cream border-2 border-slate-300 rounded-xl font-bold text-navy focus:outline-none focus:border-navy" autocomplete="off" />
+          </div>
+          <div id="essay-feedback-${idx}" class="hidden mt-3 sm:ml-11 p-3 rounded-xl text-sm font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function updateAnsweredCount() {
+      let count = 0;
+      mcQuestions.forEach((_, idx) => {
+        if (document.querySelector(`input[name="mc-${idx}"]:checked`)) count++;
+      });
+      essayQuestions.forEach((_, idx) => {
+        if (document.getElementById(`essay-input-${idx}`).value.trim() !== '') count++;
+      });
+      document.getElementById('quiz-answered-count').textContent = count;
+    }
+
+    function submitQuiz() {
+      playTone('win');
+      let correctCount = 0;
+
+      // Koreksi 15 Pilihan Ganda
+      mcQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="mc-${idx}"]:checked`);
+        const fb = document.getElementById(`mc-feedback-${idx}`);
+        const card = document.getElementById(`mc-card-${idx}`);
+        fb.classList.remove('hidden');
+
+        if (selected && parseInt(selected.value, 10) === item.ans) {
+          correctCount++;
+          card.classList.replace('border-navy/15', 'border-freshgreen');
+          fb.className = 'mt-3 sm:ml-11 p-3 rounded-xl text-sm font-semibold bg-green-100 text-freshgreen-dark';
+          fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Benar!</strong> ${item.exp}`;
+        } else {
+          card.classList.replace('border-navy/15', 'border-red-400');
+          fb.className = 'mt-3 sm:ml-11 p-3 rounded-xl text-sm font-semibold bg-red-100 text-red-800';
+          fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Kurang Tepat.</strong> Jawaban benar: <u>${String.fromCharCode(65 + item.ans)}. ${item.opts[item.ans]}</u>. (${item.exp})`;
+        }
+      });
+
+      // Koreksi 5 Isian Singkat
+      essayQuestions.forEach((item, idx) => {
+        const userVal = document.getElementById(`essay-input-${idx}`).value.trim().toLowerCase();
+        const fb = document.getElementById(`essay-feedback-${idx}`);
+        const card = document.getElementById(`essay-card-${idx}`);
+        fb.classList.remove('hidden');
+
+        if (item.ans.includes(userVal)) {
+          correctCount++;
+          card.classList.replace('border-navy/15', 'border-freshgreen');
+          fb.className = 'mt-3 sm:ml-11 p-3 rounded-xl text-sm font-semibold bg-green-100 text-freshgreen-dark';
+          fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> <strong>Benar!</strong> ${item.exp}`;
+        } else {
+          card.classList.replace('border-navy/15', 'border-red-400');
+          fb.className = 'mt-3 sm:ml-11 p-3 rounded-xl text-sm font-semibold bg-red-100 text-red-800';
+          fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> <strong>Kurang Tepat.</strong> Jawaban benar: <u>${item.displayAns}</u>. (${item.exp})`;
+        }
+      });
+
+      const finalScore = Math.round((correctCount / 20) * 100);
+      appState.quizScore = finalScore;
+
+      // Tampilkan Banner Hasil
+      const banner = document.getElementById('quiz-result-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('quiz-final-score').textContent = finalScore;
+      document.getElementById('quiz-result-correct').textContent = correctCount;
+      document.getElementById('quiz-result-student').textContent = `${appState.studentName} (Absen ${appState.studentAbsen})`;
+
+      let predikat = 'Terus Berlatih!';
+      if (finalScore >= 90) predikat = 'Istimewa! Sangat Menguasai!';
+      else if (finalScore >= 75) predikat = 'Bagus Sekali! Lulus KKM!';
+      else if (finalScore >= 60) predikat = 'Cukup Baik, Ayo Tingkatkan!';
+      document.getElementById('quiz-result-title').textContent = predikat;
+
+      document.getElementById('quiz-container').scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Evaluasi selesai! Nilai kamu: ${finalScore}`, 'fa-award text-gold');
+    }
+
+    function resetQuiz() {
+      playTone('click');
+      appState.quizScore = null;
+      document.getElementById('quiz-result-banner').classList.add('hidden');
+      document.getElementById('quiz-answered-count').textContent = '0';
+      renderQuiz();
+      showToast('Latihan soal telah direset.', 'fa-rotate-right text-gold');
+    }
+
+    // ==================== 6. HALAMAN REFLEKSI PEMBELAJARAN ====================
+    const reflectionIndicators = [
+      'Saya memahami pengertian lingkaran dan titik pusat.',
+      'Saya dapat membedakan 8 unsur lingkaran (jari-jari, diameter, busur, tali busur, juring, tembereng, apotema).',
+      'Saya memahami kapan menggunakan nilai π = 22/7 dan π = 3,14.',
+      'Saya mampu menghitung keliling lingkaran (K = 2πr atau πd).',
+      'Saya mampu menghitung luas lingkaran (L = πr²) dan menerapkannya pada soal cerita.'
+    ];
+
+    function renderReflectionChecklist() {
+      const container = document.getElementById('reflection-checklist');
+      container.innerHTML = reflectionIndicators.map((text, idx) => `
+        <div class="bg-cream p-3 rounded-2xl border border-amber-200">
+          <p class="text-xs md:text-sm font-bold text-navy mb-2">${idx + 1}. ${text}</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="setReflectionRating(${idx}, 'Sangat Paham', this)" class="ref-rate-btn-${idx} flex-1 py-1.5 px-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-green-100 cursor-pointer transition">
+              😄 Sangat Paham
+            </button>
+            <button type="button" onclick="setReflectionRating(${idx}, 'Cukup Paham', this)" class="ref-rate-btn-${idx} flex-1 py-1.5 px-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-amber-100 cursor-pointer transition">
+              🙂 Cukup
+            </button>
+            <button type="button" onclick="setReflectionRating(${idx}, 'Perlu Belajar Lagi', this)" class="ref-rate-btn-${idx} flex-1 py-1.5 px-2 rounded-xl text-xs font-bold bg-white border border-slate-300 hover:bg-red-100 cursor-pointer transition">
+              🤔 Perlu Bimbingan
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setReflectionRating(idx, label, btnEl) {
+      playTone('click');
+      appState.reflectionRatings[idx] = label;
+      document.querySelectorAll(`.ref-rate-btn-${idx}`).forEach(b => {
+        b.classList.remove('bg-navy', 'text-gold', 'border-navy');
+        b.classList.add('bg-white');
+      });
+      btnEl.classList.remove('bg-white');
+      btnEl.classList.add('bg-navy', 'text-gold', 'border-navy');
+    }
+
+    function saveReflection() {
+      playTone('win');
+      const q1 = document.getElementById('ref-q1').value.trim() || 'Memahami rumus keliling dan luas lingkaran.';
+      const q2 = document.getElementById('ref-q2').value.trim() || 'Tidak ada kendala berarti, siap lanjut materi berikutnya.';
+      const q3 = document.getElementById('ref-q3').value.trim() || 'Jam dinding dan roda sepeda.';
+
+      document.getElementById('cert-nama').textContent = appState.studentName || 'Siswa Kelas 9';
+      document.getElementById('cert-absen').textContent = appState.studentAbsen || '-';
+      document.getElementById('cert-skor').textContent = appState.quizScore !== null ? `${appState.quizScore} / 100` : 'Belum Dikerjakan';
+      document.getElementById('cert-q1').textContent = q1;
+      document.getElementById('cert-q2').textContent = q2;
+      document.getElementById('cert-q3').textContent = q3;
+
+      const card = document.getElementById('reflection-summary-card');
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth' });
+      showToast('Kartu Rekap Belajar berhasil ditampilkan!', 'fa-certificate text-gold');
+    }
+
+    // ==================== INISIALISASI SAAT HALAMAN DIMUAT ====================
+    window.onload = function () {
+      renderQuiz();
+      renderReflectionChecklist();
+      updateSimulation(7);
+    };
+  </script>
+</body>
+</html>
